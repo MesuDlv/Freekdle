@@ -1,0 +1,54 @@
+name: Actualizar catálogo de raps (YouTube)
+
+on:
+  schedule:
+    # Todos los días a las 09:00 UTC (04:00 AM hora Colombia)
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      full_scan:
+        description: "Reescanear todo el historial de los 25 canales (ignora caché incremental)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-raps:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar script de actualización
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.full_scan }}" = "true" ]; then
+            python update_raps.py --full
+          else
+            python update_raps.py
+          fi
+
+      - name: Guardar cambios en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "Sin nuevos raps para actualizar."
+          else
+            git commit -m "chore: actualizar catalogo de raps ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
