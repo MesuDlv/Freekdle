@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tic Tac Freek</title>
+<style>
+body{margin:0;background:#0b111f;color:#e8eefc;font:15px system-ui,sans-serif;text-align:center;padding:16px}
+h1{font-size:38px;margin:8px 0 18px;color:#4caf50}h1 span{color:#22d3ee}a{color:#8aa0c4}
+.box{max-width:640px;margin:auto}.hidden{display:none!important}
+button,select,input[type=text]{background:#0d1b30;color:#e8eefc;border:1px solid #1f3a5f;border-radius:12px;padding:11px 14px;margin:4px;font:inherit;cursor:pointer}
+.main{border-color:#22d3ee;color:#22d3ee;font-weight:700}
+.groups{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;text-align:left}
+fieldset{border:1px solid #1f3a5f;border-radius:12px;min-width:135px}fieldset label{display:block;padding:3px}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:560px;margin:10px auto}
+.c{aspect-ratio:1;border-radius:10px;border:1px solid #1f3a5f;background:#0d1b30;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:4px;font-size:11px;margin:0;color:#e8eefc}
+.h{background:#fff;color:#111;font-weight:800;text-transform:uppercase}.h img{width:62%;border-radius:50%}
+.av{font-size:30px}.c.sel{border:2px solid #22d3ee}.p0{background:#0e4a5c}.p1{background:#5c2f0e}.mark{font-size:30px;font-weight:900}
+#q{width:90%;max-width:500px}#list button{display:block;width:90%;max-width:500px;margin:3px auto;text-align:left}
+#score{font-size:26px;font-weight:800}
+</style></head><body>
+<h1>TIC TAC <span>FREEK</span></h1>
+<div class="box" id="setup">
+  <p>Elige con quién quieres jugar</p>
+  <div><button id="all">Marcar todos</button><button id="none">Desmarcar todos</button></div>
+  <div class="groups" id="groups"></div>
+  <p><select id="mode"><option value="easy">Bot fácil</option><option value="medium" selected>Bot medio</option><option value="hard">Bot difícil</option><option value="local">2 jugadores aquí</option></select>
+  <button class="main" id="play">Jugar</button></p>
+  <p><button id="host">Crear sala</button> <input type="text" id="code" placeholder="Código" maxlength="5" size="7"><button id="join">Unirme</button></p>
+  <p id="msg">Cargando raps…</p><a href="index.html">← Volver</a>
+</div>
+<div class="box hidden" id="game">
+  <div id="score"></div><div id="status"></div>
+  <div id="board"></div>
+  <input type="text" id="q" placeholder="Toca una casilla y busca el rap…" autocomplete="off"><div id="list"></div>
+  <button id="skip">Saltar turno</button><button id="new">↻ Nuevo tablero</button><button id="exit">Salir</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $=id=>document.getElementById(id), TURN=60;
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const NAMES={bluelock:'Blue Lock',onepiece:'One Piece',dragonball:'Dragon Ball',jujutsukaisen:'Jujutsu Kaisen',shingeki:'Shingeki',myheroacademia:'My Hero',chainsawman:'Chainsaw Man',sololeveling:'Solo Leveling',hunterxhunter:'Hunter x Hunter',kimetsu:'Kimetsu',blackclover:'Black Clover',onepunchman:'One Punch Man',deathnote:'Death Note',tokyorevengers:'Tokyo Revengers',shuumatsu:'Ragnarok',fnaf:'FNAF'};
+let raps=[],channels={},avatars={},S=null,pool=[],sel=null,mode,me=0,conn=null,peer=null,clock=null,botT=null,end=0;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+// Una categoría es "tipo:valor"
+const fits=(r,id)=>{const [t,v]=[id[0],id.slice(2)];return t=='a'?r.channel_name==v:r.tags.map(String).includes(v)};
+const label=id=>{const v=id.slice(2);if(id[0]=='a')return v;if(id[0]=='y')return 'Año '+v;if(id[0]=='f')return 'Rap de '+(NAMES[v]||v);return v};
+
+async function load(){
+  const get=(u,d)=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():d).catch(()=>d);
+  [raps,channels,avatars]=await Promise.all([get('data/raps.json',[]),get('channels.json',{}),get('data/avatars.json',{})]);
+  for(const [g,list] of Object.entries(channels)){
+    const fs=el('fieldset'),lg=el('legend'),all=el('input');all.type='checkbox';all.checked=true;
+    lg.append(all,' '+g);fs.append(lg);
+    const kids=list.map(c=>{const l=el('label'),i=el('input');i.type='checkbox';i.checked=true;i.value=c.name;i.className='artist';
+      const n=raps.filter(r=>r.channel_name==c.name).length;l.append(i,` ${c.name} (${n})`);fs.append(l);return i});
+    all.onchange=()=>kids.forEach(k=>k.checked=all.checked);
+    fs.addEventListener('change',()=>{const n=kids.filter(k=>k.checked).length;all.checked=n==kids.length;all.indeterminate=n>0&&n<kids.length});
+    $('groups').append(fs);
+  }
+  $('msg').textContent=raps.length?'':'No hay data/raps.json todavía: ejecuta el workflow.';
+}
+const checks=v=>{document.querySelectorAll('#groups input').forEach(i=>{i.checked=v;i.indeterminate=false})};
+$('all').onclick=()=>checks(true);$('none').onclick=()=>checks(false);
+const chosen=()=>[...document.querySelectorAll('.artist:checked')].map(i=>i.value);
+const setPool=names=>{pool=raps.filter(r=>names.includes(r.channel_name))};
+
+function makeBoard(){
+  const artists=[...new Set(pool.map(r=>r.channel_name))].map(n=>'a:'+n);
+  const themes=new Set();
+  pool.forEach(r=>{(r.franchises||[]).forEach(f=>themes.add('f:'+f));themes.add('y:'+r.year);themes.add('d:'+r.duration_bucket);
+    r.tags.forEach(t=>{if(['colaboracion','solitario','anime','videojuego'].includes(t))themes.add('t:'+t)})});
+  const useful=[...themes].filter(id=>pool.filter(r=>fits(r,id)).length>=3);
+  for(let n=0;n<6000;n++){
+    const many=artists.length>=3;
+    const cols=shuffle(many?artists:[...useful,...artists]).slice(0,3);
+    const rows=shuffle(useful.filter(x=>!cols.includes(x))).slice(0,3);
+    if(cols.length==3&&rows.length==3&&rows.every(a=>cols.every(b=>pool.some(r=>fits(r,a)&&fits(r,b)))))return{rows,cols};
+  }
+  return null;
+}
+function newRound(score=[0,0],starter=0){
+  const b=makeBoard();
+  if(!b){alert('Con esos artistas no hay suficientes raps para armar un tablero. Marca más.');return false}
+  S={...b,names:pool.map(r=>r.channel_name).filter((x,i,a)=>a.indexOf(x)==i),cells:Array(9).fill(null),turn:starter,starter,score,over:false,info:'',n:(S?S.n:0)+1};
+  return true;
+}
+const isBot=()=>['easy','medium','hard'].includes(mode);
+const online=()=>mode=='host'||mode=='guest';
+
+// El anfitrión (o la partida local) es quien aplica las jugadas
+function apply(a,who){
+  if(a.type=='new'){if(newRound(S.score,1-S.starter))sync();return}
+  if(S.over||who!=S.turn||a.n!=S.n)return;
+  if(a.type=='move'){
+    const r=pool.find(x=>x.video_id==a.id),i=a.cell;
+    if(!r||S.cells[i]||S.cells.some(c=>c&&c.id==a.id))return;
+    if(fits(r,S.rows[Math.floor(i/3)])&&fits(r,S.cols[i%3])){
+      S.cells[i]={p:who,id:a.id,title:r.title};S.info='✅ '+r.title;
+      if(LINES.some(l=>l.every(k=>S.cells[k]&&S.cells[k].p==who))){S.over=true;S.score[who]++;S.info=`🏆 Gana el jugador ${who+1}`}
+      else if(S.cells.every(Boolean)){S.over=true;S.info='Empate'}
+    }else S.info='❌ No encaja: '+r.title;
+  }else S.info='⏭ Turno saltado';
+  if(!S.over)S.turn=1-S.turn;
+  sync();
+}
+function act(a){a.n=S.n;if(mode=='guest')conn.send(a);else apply(a,mode=='local'?S.turn:0)}
+function sync(){if(mode=='host'&&conn)conn.send({type:'state',S});show()}
+
+function show(){
+  sel=null;$('q').value='';$('list').replaceChildren();
+  $('setup').classList.add('hidden');$('game').classList.remove('hidden');
+  const mine=mode=='local'||S.turn==me;
+  $('score').textContent=`P1 ${S.score[0]} : ${S.score[1]} P2`;
+  const head=id=>{const d=el('div','c h');if(id[0]=='a'){const src=avatars[id.slice(2)];
+    if(src){const im=el('img');im.src=src;im.referrerPolicy='no-referrer';d.append(im)}else d.append(el('div','av',id[2]))}
+    d.append(el('div','',label(id)));return d};
+  const nodes=[el('div','c mark','❌⭕'),...S.cols.map(head)];
+  S.rows.forEach((row,y)=>{nodes.push(head(row));for(let x=0;x<3;x++){const i=y*3+x,c=S.cells[i],b=el('button','c'+(c?' p'+c.p:''));
+    if(c)b.append(el('div','mark',c.p?'⭕':'❌'),el('div','',c.title.slice(0,40)));
+    b.onclick=()=>{if(c||S.over||!mine)return;sel=i;document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));b.classList.add('sel');$('q').focus()};nodes.push(b)}});
+  $('board').replaceChildren(...nodes);
+  $('skip').disabled=S.over||!mine;$('new').classList.toggle('hidden',mode=='guest');
+  clearInterval(clock);clearTimeout(botT);end=Date.now()+TURN*1000;
+  const tick=()=>{const t=Math.max(0,Math.ceil((end-Date.now())/1000));
+    $('status').textContent=(S.info?S.info+' · ':'')+(S.over?'Fin de la ronda':`Turno P${S.turn+1}${online()&&mine?' (tú)':''} · ${t}s`);
+    if(!S.over&&!t&&mode!='guest'){clearInterval(clock);apply({type:'skip',n:S.n},S.turn)}};
+  tick();if(!S.over)clock=setInterval(tick,500);
+  if(isBot()&&S.turn==1&&!S.over)botT=setTimeout(bot,1500);
+}
+function bot(){
+  const free=[...Array(9).keys()].filter(i=>!S.cells[i]);
+  const options=i=>pool.filter(r=>fits(r,S.rows[Math.floor(i/3)])&&fits(r,S.cols[i%3])&&!S.cells.some(c=>c&&c.id==r.video_id));
+  const can=free.filter(i=>options(i).length);
+  const completes=p=>can.find(i=>LINES.some(l=>l.includes(i)&&l.every(k=>k==i||(S.cells[k]&&S.cells[k].p==p))));
+  const [hit,smart]={easy:[.4,0],medium:[.65,.6],hard:[.92,1]}[mode];
+  let i=Math.random()<smart?(completes(1)??completes(0)??(mode=='hard'?[4,0,2,6,8].find(k=>can.includes(k)):undefined)):undefined;
+  i??=rnd(can);
+  if(i!==undefined&&Math.random()<hit)apply({type:'move',cell:i,id:rnd(options(i)).video_id,n:S.n},1);
+  else apply({type:'skip',n:S.n},1);
+}
+$('q').oninput=()=>{
+  const words=plain($('q').value).split(/\s+/).filter(Boolean);
+  if(sel===null||!words.length){$('list').replaceChildren();return}
+  const found=pool.filter(r=>{const t=plain(r.title+' '+r.channel_name);return words.every(w=>t.includes(w))&&!S.cells.some(c=>c&&c.id==r.video_id)}).slice(0,8);
+  $('list').replaceChildren(...found.map(r=>{const b=el('button','',`${r.title} — ${r.channel_name}`);b.onclick=()=>act({type:'move',cell:sel,id:r.video_id});return b}));
+};
+$('skip').onclick=()=>act({type:'skip'});
+$('new').onclick=()=>apply({type:'new'});
+$('exit').onclick=()=>location.reload();
+$('play').onclick=()=>{mode=$('mode').value;me=0;setPool(chosen());S=null;if(newRound())show()};
+
+// Salas con código (conexión directa entre navegadores, PeerJS)
+const PREFIX='tictacfreek-';
+function lost(){alert('Tu amigo se desconectó');location.reload()}
+$('host').onclick=()=>{
+  setPool(chosen());S=null;mode='host';me=0;if(!newRound())return;
+  const code=Math.random().toString(36).slice(2,7).toUpperCase();
+  $('msg').textContent='Creando sala…';peer?.destroy();peer=new Peer(PREFIX+code);
+  peer.on('open',()=>$('msg').textContent=`Código de sala: ${code} — compártelo y espera aquí`);
+  peer.on('error',()=>$('msg').textContent='No se pudo crear la sala, intenta otra vez.');
+  peer.on('connection',c=>{if(conn){c.on('open',()=>c.close());return}conn=c;
+    c.on('open',()=>sync());c.on('data',a=>apply(a,1));c.on('close',lost)});
+};
+$('join').onclick=()=>{
+  const code=$('code').value.trim().toUpperCase();if(!code)return;
+  mode='guest';me=1;$('msg').textContent='Conectando…';peer?.destroy();peer=new Peer();
+  peer.on('error',()=>$('msg').textContent='No encontré esa sala.');
+  peer.on('open',()=>{conn=peer.connect(PREFIX+code,{reliable:true});
+    conn.on('data',m=>{S=m.S;setPool(S.names);show()});conn.on('close',lost)});
+};
+load();
+</script></body></html>

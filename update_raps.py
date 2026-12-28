@@ -246,7 +246,7 @@ FRANCHISE_RULES: list[tuple[str, str, list[str]]] = [
     ("hollowknight", "videojuego", [r"hollow\s*knight", r"\bsilksong\b", r"\bhornet\b"]),
     ("eldenring", "videojuego", [r"elden\s*ring", r"\bmalenia\b", r"\bradah?n\b", r"\bmesmer\b"]),
     ("darksouls", "videojuego", [r"dark\s*souls", r"\bartorias\b", r"\bsoul\s+of\s+cinder\b"]),
-    ("godofwar", "videojuego", [r"god\s*of\s*war", r"\bkratos\b", r"\bthor\b", r"\batreus\b"]),
+    ("godofwar", "videojuego", [r"god\s*of\s*war", r"\bkratos\b", r"\batreus\b"]),
     ("sonic", "videojuego", [r"\bsonic\b", r"\bshadow\s+the\s+hedgehog\b", r"\beggman\b"]),
     ("mario", "videojuego", [r"super\s*mario", r"\bbowser\b", r"\bmario\s+bros\b"]),
     ("zelda", "videojuego", [r"\bzelda\b", r"\bganondorf\b"]),
@@ -431,6 +431,7 @@ class YouTubeClient:
             "channel_id": item["id"],
             "channel_title": item.get("snippet", {}).get("title", ""),
             "uploads_playlist_id": uploads,
+            "avatar": item.get("snippet", {}).get("thumbnails", {}).get("medium", {}).get("url", ""),
         }
 
     def fetch_playlist_video_ids(
@@ -550,7 +551,9 @@ def evaluate_video(
             title,
             re.IGNORECASE,
         )
-        if strong_non_song or not has_positive:
+        es_rap = re.search(r"\b(rap|cypher)\b", title, re.IGNORECASE)
+        siempre = re.search(r"\b(vlog|q&a|sorteo|unboxing|podcast|entrevista|comunicado|anuncio|aviso)\b", title, re.IGNORECASE)
+        if siempre or (not es_rap and (strong_non_song or not has_positive)):
             return False, "no_es_rap"
 
     # Si no es categoría Música y no tiene ningún indicador positivo ni patrón de franquicia,
@@ -567,6 +570,17 @@ def evaluate_video(
             return False, "sin_indicios_musicales"
 
     return True, "ok"
+
+
+AMBIGUAS = {"ban","law","power","ace","vi","cell","asta","yami","light","momo","aki","rem","sh","sho","flash","bane","roger","pain","fate","saber","lol","joel","omen","lucy","kira","dio","levi","nagi","kaiser","arthur","steve","dante","joker","venom","butcher"}
+
+
+def menciona(pattern: re.Pattern, text: str) -> bool:
+    """Una palabra ambigua solo cuenta si va como 'rap de X' o 'rap X'."""
+    for m in pattern.finditer(text):
+        if m.group(0).lower() not in AMBIGUAS or re.search(r"\brap\s+(de\s+|del\s+)?$", text[:m.start()], re.IGNORECASE):
+            return True
+    return False
 
 
 def classify_video(
@@ -591,14 +605,14 @@ def classify_video(
     franchises: list[str] = []
     media: set[str] = set()
     for slug, medium, pattern in COMPILED_FRANCHISE_RULES:
-        if pattern.search(title):
+        if menciona(pattern, title):
             franchises.append(slug)
             media.add(medium)
 
     # Si no hubo coincidencia en el título, buscamos en las primeras líneas de la descripción
     if not franchises:
         for slug, medium, pattern in COMPILED_FRANCHISE_RULES:
-            if pattern.search(search_text):
+            if menciona(pattern, search_text):
                 franchises.append(slug)
                 media.add(medium)
                 break
@@ -720,65 +734,88 @@ def run(api_key: str, full_scan: bool = False, max_per_channel: int | None = Non
 
     yt = YouTubeClient(api_key)
     new_count = 0
+    failed: list[str] = []
     discarded_count = 0
 
     for group_name, channel_list in channels_cfg.items():
         for ch in channel_list:
-            name = ch["name"]
-            url = ch["url"]
-            cached = state.setdefault("channels", {}).get(name)
+            try:
+                name = ch["name"]
+                url = ch["url"]
+                cached = state.setdefault("channels", {}).get(name)
 
-            if not cached or not cached.get("uploads_playlist_id"):
-                print(f"[RESOLVIENDO] {name} ({url})...")
-                resolved = yt.resolve_channel(url)
-                cached = {
-                    "url": url,
-                    "group": group_name,
-                    **resolved,
-                }
-                state["channels"][name] = cached
-
-            uploads_id = cached["uploads_playlist_id"]
-            scan_limit = max_per_channel if max_per_channel is not None else (
-                None if full_scan or not state.get("last_run") else RECENT_SCAN_LIMIT
-            )
-
-            print(f"[ESCANEANDO] {group_name} / {name} (límite={scan_limit or 'todo'})...")
-            all_ids = yt.fetch_playlist_video_ids(uploads_id, max_videos=scan_limit)
-
-            # En modo incremental solo pedimos detalles de videos nuevos
-            if full_scan:
-                ids_to_fetch = all_ids
-            else:
-                ids_to_fetch = [
-                    vid for vid in all_ids
-                    if vid not in raps_by_id and vid not in existing_discarded
-                ]
-
-            if not ids_to_fetch:
-                print(f"  -> Sin videos nuevos para {name}.")
-                continue
-
-            details = yt.fetch_videos_details(ids_to_fetch)
-            for video in details:
-                vid = video["id"]
-                ok, reason = evaluate_video(video, overrides)
-                if ok:
-                    entry = classify_video(video, name, group_name, overrides)
-                    if vid not in raps_by_id:
-                        new_count += 1
-                    raps_by_id[vid] = entry
-                    existing_discarded.pop(vid, None)
-                else:
-                    discarded_count += 1
-                    existing_discarded[vid] = {
-                        "video_id": vid,
-                        "channel_name": name,
+                if not cached or not cached.get("avatar") or cached.get("url") != url:
+                    print(f"[RESOLVIENDO] {name} ({url})...")
+                    resolved = yt.resolve_channel(url)
+                    cached = {
+                        "url": url,
                         "group": group_name,
-                        "title": video.get("snippet", {}).get("title", ""),
-                        "published_at": video.get("snippet", {}).get("publishedAt", ""),
-                        "reason": reason,
+                        **resolved,
                     }
+                    state["channels"][name] = cached
+
+                uploads_id = cached["uploads_playlist_id"]
+                scan_limit = max_per_channel if max_per_channel is not None else (
+                    None if full_scan or not state.get("last_run") else RECENT_SCAN_LIMIT
+                )
+
+                print(f"[ESCANEANDO] {group_name} / {name} (límite={scan_limit or 'todo'})...")
+                all_ids = yt.fetch_playlist_video_ids(uploads_id, max_videos=scan_limit)
+
+                # En modo incremental solo pedimos detalles de videos nuevos
+                if full_scan:
+                    ids_to_fetch = all_ids
+                else:
+                    ids_to_fetch = [
+                        vid for vid in all_ids
+                        if vid not in raps_by_id and vid not in existing_discarded
+                    ]
+
+                if not ids_to_fetch:
+                    print(f"  -> Sin videos nuevos para {name}.")
+                    continue
+
+                details = yt.fetch_videos_details(ids_to_fetch)
+                for video in details:
+                    vid = video["id"]
+                    ok, reason = evaluate_video(video, overrides)
+                    if ok:
+                        entry = classify_video(video, name, group_name, overrides)
+                        if vid not in raps_by_id:
+                            new_count += 1
+                        raps_by_id[vid] = entry
+                        existing_discarded.pop(vid, None)
+                    else:
+                        discarded_count += 1
+                        raps_by_id.pop(vid, None)
+                        existing_discarded[vid] = {
+                            "video_id": vid,
+                            "channel_name": name,
+                            "group": group_name,
+                            "title": video.get("snippet", {}).get("title", ""),
+                            "published_at": video.get("snippet", {}).get("publishedAt", ""),
+                            "reason": reason,
+                        }
+            except Exception as exc:  # sigue con los demás canales
+                failed.append(ch["name"])
+                print(f"  [ERROR] {ch['name']}: {str(exc).replace(api_key, '***')}", file=sys.stderr)
+
+    if failed and len(failed) == sum(len(c) for c in channels_cfg.values()):
+        sys.exit("Fallaron todos los canales; no se guardó nada.")
+
+    # 4: forzar include_ids aunque ya estuvieran descartados, y reaplicar etiquetas
+    owners = {c.get("channel_id"): (n, c.get("group", "")) for n, c in state["channels"].items()}
+    missing = [v for v in overrides.get("include_ids", []) if v not in raps_by_id]
+    for video in yt.fetch_videos_details(missing) if missing else []:
+        owner = owners.get(video.get("snippet", {}).get("channelId"))
+        if owner:
+            raps_by_id[video["id"]] = classify_video(video, *owner, overrides)
+            existing_discarded.pop(video["id"], None)
+    for vid, tags in overrides.get("tag_overrides", {}).items():
+        if vid in raps_by_id and tags:
+            r = raps_by_id[vid]
+            r["tags"] = tags
+            r["category_line"] = f"{r['title']} | {r['channel_name']} - " + " - ".join(tags)
 
     # Reaplicar exclude_ids por si se agregó un video_id manualmente después
     for exc_id in overrides.get("exclude_ids", []):
@@ -798,6 +835,7 @@ def run(api_key: str, full_scan: bool = False, max_per_channel: int | None = Non
     save_json(RAPS_JSON_FILE, sorted_raps)
     save_json(DISCARDED_JSON_FILE, existing_discarded)
     save_json(STATE_JSON_FILE, state)
+    save_json(DATA_DIR / "avatars.json", {n: c.get("avatar", "") for n, c in state["channels"].items()})
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     CATALOG_MD_FILE.write_text(render_markdown(sorted_raps, channels_cfg), encoding="utf-8")
