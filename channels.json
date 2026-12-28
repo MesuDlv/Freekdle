@@ -1,0 +1,35 @@
+{
+  "Rapperland": [
+    { "name": "Keyto", "url": "https://www.youtube.com/@KeytoOficial" },
+    { "name": "Nyako", "url": "https://www.youtube.com/channel/UCDGGtGObzluBVG0kZIL-XYA" },
+    { "name": "ZerØ", "url": "https://www.youtube.com/@ZerOFreek" },
+    { "name": "Alice", "url": "https://www.youtube.com/@LightningRoseDoll" },
+    { "name": "NeithanMc", "url": "https://www.youtube.com/@NeithanMc" },
+    { "name": "Zander", "url": "https://www.youtube.com/@ZanDeRMusic." },
+    { "name": "Minai", "url": "https://www.youtube.com/@minaioficial" }
+  ],
+  "BDS": [
+    { "name": "MegaR", "url": "https://www.youtube.com/@MegaRMusic" },
+    { "name": "Kballero", "url": "https://www.youtube.com/channel/UCuq7bERpDCTiFjAmgz6nfuw" },
+    { "name": "CarRaxX", "url": "https://www.youtube.com/channel/UCwr5YC2GOUsg4phdEbuR-iQ" },
+    { "name": "Kyba", "url": "https://www.youtube.com/@KybaRap" },
+    { "name": "Soul", "url": "https://www.youtube.com/@SoulRap" },
+    { "name": "Byn", "url": "https://www.youtube.com/@BynMc." },
+    { "name": "DarckStar", "url": "https://www.youtube.com/channel/UCbneww7xrmljaIyUIClcfhg" },
+    { "name": "BenderCat", "url": "https://www.youtube.com/@BenderCatRap" }
+  ],
+  "LNS": [
+    { "name": "Lucksterr", "url": "https://www.youtube.com/channel/UCzbFXTN8AsykaQntss-P29Q" },
+    { "name": "Dexuz", "url": "https://www.youtube.com/@DexuzOfficial" },
+    { "name": "Kenn", "url": "https://www.youtube.com/@KennRapp" },
+    { "name": "Ashura", "url": "https://www.youtube.com/@AshuraGeek" },
+    { "name": "J4ckk", "url": "https://www.youtube.com/@J4ckkRap" },
+    { "name": "Xander", "url": "https://www.youtube.com/channel/UCJCPA7fyEDv4ebD1AfM4LsA" },
+    { "name": "Silence", "url": "https://www.youtube.com/channel/UCuAfWjJvY6jpLJUu6EdxvJw" },
+    { "name": "Alaxtor", "url": "https://www.youtube.com/@AlaXtoring" }
+  ],
+  "Sin grupo": [
+    { "name": "Kapo", "url": "https://www.youtube.com/@KapoGeek" },
+    { "name": "Doble Cero", "url": "https://www.youtube.com/user/ckanzeer" }
+  ]
+}
