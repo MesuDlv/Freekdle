@@ -503,7 +503,7 @@ class YouTubeClient:
             data = self._get(
                 "videos",
                 {
-                    "part": "snippet,contentDetails,liveStreamingDetails",
+                    "part": "snippet,contentDetails,liveStreamingDetails,statistics",
                     "id": ",".join(chunk),
                 },
             )
@@ -831,10 +831,23 @@ def run(api_key: str, full_scan: bool = False, max_per_channel: int | None = Non
             raps_by_id[video["id"]] = classify_video(video, *owner, overrides)
             existing_discarded.pop(video["id"], None)
     # Reclasificar TODO el catálogo con las reglas actuales (sin gastar cuota)
+    views = {vid: r["views"] for vid, r in raps_by_id.items() if "views" in r}
     for vid, r in list(raps_by_id.items()):
         video = {"id": vid, "snippet": {"title": r["title"], "publishedAt": r.get("published_at", "")},
                  "contentDetails": {"duration": f"PT{r.get('duration_seconds', 0)}S"}}
         raps_by_id[vid] = classify_video(video, r["channel_name"], r.get("group", ""), overrides)
+
+    # Vistas de todo el catálogo (1 unidad de cuota por cada 50 videos)
+    try:
+        for video in yt.fetch_videos_details(list(raps_by_id)):
+            count = video.get("statistics", {}).get("viewCount")
+            if count is not None:
+                views[video["id"]] = int(count)
+    except Exception as exc:
+        print(f"  [AVISO] No se actualizaron las vistas: {str(exc).replace(api_key, '***')}", file=sys.stderr)
+    for vid, count in views.items():
+        if vid in raps_by_id:
+            raps_by_id[vid]["views"] = count
 
     for vid, tags in overrides.get("tag_overrides", {}).items():
         if vid in raps_by_id and tags:
