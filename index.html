@@ -579,63 +579,46 @@ function assignDifficulty(track){
   return tier;
 }
 
-async function buildPool(){
-  pool = [];
-  artistsMissing = [];
-  for(const artist of ARTISTS){
-    let found = [];
-    const seenIds = new Set();
-    const excludeTitles = MANUAL_EXCLUDES[artist.key] || [];
-    for(const id of artist.ids){
-      let idFound = 0;
-      for(const cc of STOREFRONTS){
-        const results = await lookupArtist(id, cc);
-        for(const r of results){
-          if(!r.previewUrl) continue;
-          if(seenIds.has(r.trackId)) continue;
-          if(excludeTitles.includes(norm(r.trackName))) continue;
-          if(!trackBelongsToArtist(r, id, artist.matchKeys, true)) continue;
-          seenIds.add(r.trackId);
-          idFound++;
-          found.push({
-            id:r.trackId, title:r.trackName, artist:r.artistName,
-            artwork:upscaleArt(r.artworkUrl100), preview:r.previewUrl,
-            url:r.trackViewUrl, releaseDate:r.releaseDate,
-            artistKey:artist.key, artistLabel:artist.name
-          });
-        }
-        await sleep(90);
+// Hasta 6 consultas a la vez, con un reintento si fallan
+let activos = 0; const cola = [];
+async function lookupLimitado(id, cc){
+  if(activos >= 6) await new Promise(r => cola.push(r)); else activos++;
+  try{
+    let res = await lookupArtist(id, cc);
+    if(!res.length){ await sleep(800); res = await lookupArtist(id, cc); }
+    return res;
+  } finally { const next = cola.shift(); if(next) next(); else activos--; }
+}
+
+async function buildArtist(artist){
+  const found = [], seen = new Set(), excl = MANUAL_EXCLUDES[artist.key] || [];
+  for(const id of artist.ids){
+    let n = 0;
+    const add = async (stores, trustId) => {
+      const lists = await Promise.all(stores.map(cc => lookupLimitado(id, cc)));
+      for(const r of lists.flat()){
+        if(!r.previewUrl || seen.has(r.trackId) || excl.includes(norm(r.trackName))) continue;
+        if(!trackBelongsToArtist(r, id, artist.matchKeys, trustId)) continue;
+        seen.add(r.trackId); n++;
+        found.push({
+          id:r.trackId, title:r.trackName, artist:r.artistName,
+          artwork:upscaleArt(r.artworkUrl100), preview:r.previewUrl,
+          url:r.trackViewUrl, releaseDate:r.releaseDate,
+          artistKey:artist.key, artistLabel:artist.name
+        });
       }
-      // Si un id de artista no dio ningún resultado en los storefronts
-      // principales, se intenta con una lista más amplia de países antes
-      // de darlo por perdido (evita que un artista quede fuera del juego
-      // por un problema de disponibilidad regional en iTunes). Aquí NO
-      // se confía en el ID por sí solo (ver trackBelongsToArtist).
-      if(idFound === 0){
-        for(const cc of STOREFRONTS_FALLBACK){
-          const results = await lookupArtist(id, cc);
-          for(const r of results){
-            if(!r.previewUrl) continue;
-            if(seenIds.has(r.trackId)) continue;
-            if(excludeTitles.includes(norm(r.trackName))) continue;
-            if(!trackBelongsToArtist(r, id, artist.matchKeys, false)) continue;
-            seenIds.add(r.trackId);
-            idFound++;
-            found.push({
-              id:r.trackId, title:r.trackName, artist:r.artistName,
-              artwork:upscaleArt(r.artworkUrl100), preview:r.previewUrl,
-              url:r.trackViewUrl, releaseDate:r.releaseDate,
-              artistKey:artist.key, artistLabel:artist.name
-            });
-          }
-          await sleep(90);
-        }
-      }
-    }
-    log('>> ' + artist.name + ': ' + found.length + ' canciones');
-    if(found.length){ pool.push(...found); } else { artistsMissing.push(artist.name); }
+    };
+    await add(STOREFRONTS, true);
+    if(!n) await add(STOREFRONTS_FALLBACK, false);
   }
-  pool.forEach(t => { t.difficulty = assignDifficulty(t); });
+  return found;
+}
+
+async function buildPool(){
+  const lists = await Promise.all(ARTISTS.map(buildArtist));
+  const nuevo = lists.flat();
+  nuevo.forEach(t => { t.difficulty = assignDifficulty(t); });
+  return {pool: nuevo, artistsMissing: ARTISTS.filter((a,i) => !lists[i].length).map(a => a.name)};
 }
 
 function buildCategoryScreen(){
@@ -1210,7 +1193,6 @@ const POOL_CACHE_TTL = 6 * 60 * 60 * 1000; // 6 horas
 async function loadCachedPool(){
   const data = lsGet(POOL_CACHE_KEY, null);
   if(!data || !Array.isArray(data.pool) || !data.pool.length) return null;
-  if(!data.ts || (Date.now() - data.ts) > POOL_CACHE_TTL) return null;
   return data;
 }
 async function saveCachedPool(){
@@ -1220,25 +1202,36 @@ async function clearCachedPool(){
   lsDel(POOL_CACHE_KEY);
 }
 
+let descarga = null;
+function descargarPool(){
+  if(!descarga) descarga = buildPool().finally(() => { descarga = null; });
+  return descarga;
+}
+
 async function init(){
-  const cached = await loadCachedPool();
-  if(cached){
-    pool = cached.pool;
-    artistsMissing = cached.artistsMissing || [];
-  } else {
-    await buildPool();
-    if(!pool.length){
-      document.getElementById('debugLog2').innerHTML = document.getElementById('debugLog').innerHTML;
-      showScreen('error');
-      return;
-    }
-    await saveCachedPool();
+  let data = await loadCachedPool();
+  const vieja = data && (!data.ts || Date.now() - data.ts > POOL_CACHE_TTL);
+  if(!data) data = await descargarPool();
+  pool = data.pool;
+  artistsMissing = data.artistsMissing || [];
+  if(!pool.length){
+    document.getElementById('debugLog2').innerHTML = document.getElementById('debugLog').innerHTML;
+    showScreen('error');
+    return;
   }
+  if(!data.ts) await saveCachedPool();
   setFooter();
   buildDiffScreen();
   buildCategoryScreen();
   showScreen('category');
+  // Lista guardada antigua: se juega ya y se renueva por detrás
+  if(vieja) descargarPool().then(async n => {
+    if(n.pool.length >= pool.length * 0.9){ pool = n.pool; artistsMissing = n.artistsMissing; await saveCachedPool(); }
+  });
 }
+
+// Primera visita: empieza a descargar mientras se ve el menú
+setTimeout(async () => { if(!(await loadCachedPool())) descargarPool(); });
 
 document.getElementById('playBtn').addEventListener('click', playSnippet);
 document.getElementById('guessBtn').addEventListener('click', submitGuess);
