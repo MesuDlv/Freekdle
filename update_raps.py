@@ -193,14 +193,14 @@ FRANCHISE_RULES: list[tuple[str, str, list[str]]] = [
     ("bleach", "anime", [r"\bbleach\b", r"\bichigo\b", r"\baizen\b", r"\byhwach\b", r"\bzaraki\b", r"\bkenpachi\b", r"\bbyakuya\b", r"\bulquiorra\b", r"\bgrimmjow\b", r"\byamamoto\b", r"\btoshiro\b", r"\bbankai\b"]),
     ("hunterxhunter", "anime", [r"hunter\s*x?\s*hunter", r"\bhxh\b", r"\bgon\b", r"\bkillua\b", r"\bhisoka\b", r"\bkurapika\b", r"\bmeruem\b", r"\bnetero\b", r"\bchrollo\b"]),
     ("tokyorevengers", "anime", [r"tokyo\s*revengers", r"\bmikey\b", r"\bdraken\b", r"\btakemichi\b", r"\bbaji\b", r"\bchifuyu\b", r"\bkisaki\b", r"\bsano\s+manjiro\b", r"\btoman\b"]),
-    ("shuumatsu", "anime", [r"shuumatsu", r"record\s*of\s*ragnarok", r"\bad[aá]n\b", r"\bzeus\b", r"\bposeid[oó]n\b", r"\bkojiro\b", r"\bjack\s+el\s+destripador\b", r"\bbuda\b", r"\bshiva\b", r"\bhades\b", r"\bqin\s+shi\b", r"\bbeelzebub\b", r"\btesla\b", r"\bleonidas\b", r"\bapolo\b", r"\bloki\b", r"\bsusanoo\b", r"\bokita\b"]),
+    ("shuumatsu", "anime", [r"sh[uū]+matsu", r"tameemon", r"record\s*of\s*ragnarok", r"\bad[aá]n\b", r"\bzeus\b", r"\bposeid[oó]n\b", r"\bkojiro\b", r"\bjack\s+el\s+destripador\b", r"\bbuda\b", r"\bshiva\b", r"\bhades\b", r"\bqin\s+shi\b", r"\bbeelzebub\b", r"\btesla\b", r"\bleonidas\b", r"\bapolo\b", r"\bloki\b", r"\bsusanoo\b", r"\bokita\b"]),
     ("blackclover", "anime", [r"black\s*clover", r"\basta\b", r"\byuno\b", r"\byami\b", r"\bliebe\b", r"\bjulius\b", r"\blucius\b", r"\bnoelle\b"]),
     ("onepunchman", "anime", [r"one\s*punch\s*man", r"\bsaitama\b", r"\bgarou\b", r"\bgenos\b", r"\bboros\b"]),
     ("deathnote", "anime", [r"death\s*note", r"\blight\s+yagami\b", r"\bkira\b", r"\bryuk\b"]),
     ("jojo", "anime", [r"\bjojo\b", r"\bjotaro\b", r"\bdio\b", r"\bgiorno\b", r"\bjosuke\b", r"\bjolyne\b", r"\bpucci\b"]),
     ("berserk", "anime", [r"\bberserk\b", r"\bguts\b", r"\bgriffith\b"]),
     ("vinlandsaga", "anime", [r"vinland\s*saga", r"\bthorfinn\b", r"\baskeladd\b", r"\bthors\b", r"\bcanute\b"]),
-    ("haikyuu", "anime", [r"haikyu+u", r"\bhinata\b", r"\bkageyama\b", r"\boikawa\b", r"\bkarasuno\b"]),
+    ("haikyuu", "anime", [r"haikyu+", r"haiky[uū]", r"\bhinata\b", r"\bkageyama\b", r"\boikawa\b", r"\bkarasuno\b"]),
     ("dandadan", "anime", [r"dan\s*da\s*dan", r"\bokarun\b", r"\bmomo\s+ayase\b"]),
     ("sakamotodays", "anime", [r"sakamoto\s*days", r"\bnagumo\b", r"\bshishiba\b"]),
     ("kagurabachi", "anime", [r"kagurabachi", r"\bchihiro\b"]),
@@ -208,7 +208,7 @@ FRANCHISE_RULES: list[tuple[str, str, list[str]]] = [
     ("frieren", "anime", [r"\bfrieren\b", r"\bhimmel\b"]),
     ("evangelion", "anime", [r"evangelion", r"\bshinji\b", r"\basuka\b", r"\brei\s+ayanami\b"]),
     ("fate", "anime", [r"\bfate\b", r"\bgilgamesh\b", r"\bsaber\b", r"\bemiya\b"]),
-    ("fullmetal", "anime", [r"fullmetal", r"\bedward\s+elric\b", r"\broy\s+mustang\b"]),
+    ("fullmetal", "anime", [r"fullmetal", r"\bfma\b", r"\bedward\s+elric\b", r"\broy\s+mustang\b"]),
     ("tokyoghoul", "anime", [r"tokyo\s*ghoul", r"\bkaneki\b"]),
     ("nanatsu", "anime", [r"nanatsu", r"siete\s+pecados", r"\bmeliodas\b", r"\bescanor\b", r"\bban\b"]),
     ("fairytail", "anime", [r"fairy\s*tail", r"\bnatsu\b", r"\bgray\s+fullbuster\b", r"\bzeref\b"]),
@@ -220,7 +220,7 @@ FRANCHISE_RULES: list[tuple[str, str, list[str]]] = [
     ("souleater", "anime", [r"soul\s*eater", r"\bmaka\b"]),
     ("gintama", "anime", [r"\bgintama\b", r"\bgintoki\b"]),
     ("inazuma", "anime", [r"inazuma\s*eleven", r"\bmark\s+evans\b", r"\baxel\s+blaze\b"]),
-    ("pokemon", "anime", [r"pok[eé]mon", r"\bash\s+ketchum\b", r"\bpikachu\b", r"\bmewtwo\b", r"\bcharizard\b"]),
+    ("pokemon", "videojuego", [r"pok[eé]mon", r"\bash\s+ketchum\b", r"\bpikachu\b", r"\bmewtwo\b", r"\bcharizard\b"]),
     ("digimon", "anime", [r"\bdigimon\b"]),
     ("saintseiya", "anime", [r"saint\s*seiya", r"caballeros\s+del\s+zodiaco"]),
     ("yugioh", "anime", [r"yu-?gi-?oh", r"\byugi\b", r"\bkaiba\b"]),
@@ -297,6 +297,34 @@ FRANCHISE_RULES: list[tuple[str, str, list[str]]] = [
     ("murderdrones", "serie", [r"murder\s*drones"]),
     ("digitalcircus", "serie", [r"digital\s*circus", r"circo\s+digital", r"\bpomni\b"]),
     ("creepypasta", "terror", [r"\bslenderman\b", r"\bjeff\s+the\s+killer\b", r"\bcreepypasta\b", r"\bbackrooms\b", r"\bscp\b"]),
+]
+
+FRANCHISE_RULES += [
+    ('hellsparadise', 'anime', [r"hell'?s\s*paradise|jigokuraku|gabimaru"]),
+    ('devilman', 'anime', [r"devil\s*man|akira\s+fudou?"]),
+    ('konosuba', 'anime', [r"konosuba|kazuma\s+sat"]),
+    ('higurashi', 'anime', [r"higurashi"]),
+    ('windbreaker', 'anime', [r"wind\s*breaker"]),
+    ('noragami', 'anime', [r"noragami"]),
+    ('bocchi', 'anime', [r"bocchi"]),
+    ('eminence', 'anime', [r"eminence\s+in\s+shadow|i\s+am\s+atomic"]),
+    ('shieldhero', 'anime', [r"tate\s+no\s+yuusha|shield\s+hero"]),
+    ('neverland', 'anime', [r"neverland"]),
+    ('classroomelite', 'anime', [r"youkoso\s+jitsuryoku|classroom\s+of\s+the\s+elite|ayanokoji"]),
+    ('mashle', 'anime', [r"mashle|mash\s+burnedead"]),
+    ('franxx', 'anime', [r"franxx"]),
+    ('bisque', 'anime', [r"bisque\s+doll"]),
+    ('novias', 'anime', [r"100\s*novias|100-nin"]),
+    ('theboxer', 'webtoon', [r"the\s+boxer"]),
+    ('overwatch', 'videojuego', [r"overwatch"]),
+    ('plantasvszombies', 'videojuego', [r"plantas?\s+vs\.?\s+zombies|plants\s+vs\.?\s+zombies"]),
+    ('andyleyley', 'videojuego', [r"andy\s+and\s+leyley"]),
+    ('danganronpa', 'videojuego', [r"danganronpa"]),
+    ('pikmin', 'videojuego', [r"pikmin"]),
+    ('isaac', 'videojuego', [r"binding\s+of\s+isaac"]),
+    ('dontstarve', 'videojuego', [r"don'?t\s+starve"]),
+    ('amongus', 'videojuego', [r"among\s+us"]),
+    ('kungfupanda', 'pelicula', [r"kung\s*fu\s*panda"]),
 ]
 
 COMPILED_FRANCHISE_RULES = [
@@ -500,7 +528,6 @@ def evaluate_video(
     live_details = video.get("liveStreamingDetails") or {}
 
     title = snippet.get("title", "")
-    description = snippet.get("description", "")
     category_id = str(snippet.get("categoryId", ""))
     live_status = snippet.get("liveBroadcastContent", "none")
     duration_sec = parse_iso8601_duration(content.get("duration", ""))
@@ -572,7 +599,7 @@ def evaluate_video(
     return True, "ok"
 
 
-AMBIGUAS = {"ban","law","power","ace","vi","cell","asta","yami","light","momo","aki","rem","sh","sho","flash","bane","roger","pain","fate","saber","lol","joel","omen","lucy","kira","dio","levi","nagi","kaiser","arthur","steve","dante","joker","venom","butcher"}
+AMBIGUAS = {"raiden","zeus","hades","buda","shiva","loki","tesla","apolo","adan","adán","xiao","ban","law","power","ace","vi","cell","asta","yami","light","momo","aki","rem","sh","sho","flash","bane","roger","pain","fate","saber","lol","joel","omen","lucy","kira","dio","levi","nagi","kaiser","arthur","steve","dante","joker","venom","butcher"}
 
 
 def menciona(pattern: re.Pattern, text: str) -> bool:
@@ -600,30 +627,22 @@ def classify_video(
     duration_sec = parse_iso8601_duration(content.get("duration", ""))
     bucket = duration_bucket(duration_sec)
 
-    search_text = f"{title}\n{description[:600]}"
-
     franchises: list[str] = []
     media: set[str] = set()
+    # Solo el título: las descripciones enlazan otros raps y mezclaban series
     for slug, medium, pattern in COMPILED_FRANCHISE_RULES:
         if menciona(pattern, title):
             franchises.append(slug)
             media.add(medium)
+    if re.search(r"tameemon", title, re.IGNORECASE) and "genshin" in franchises:
+        franchises.remove("genshin")
 
-    # Si no hubo coincidencia en el título, buscamos en las primeras líneas de la descripción
-    if not franchises:
-        for slug, medium, pattern in COMPILED_FRANCHISE_RULES:
-            if menciona(pattern, search_text):
-                franchises.append(slug)
-                media.add(medium)
-                break
-
-    if not media:
-        if re.search(r"\banime\b|\bmanga\b", search_text, re.IGNORECASE):
-            media.add("anime")
-        elif re.search(r"\bvideojuego\b|\bgame\b", search_text, re.IGNORECASE):
-            media.add("videojuego")
-        else:
-            media.add("sin_clasificar")
+    if re.search(r"\banime\b|\bmanga\b", title, re.IGNORECASE):
+        media.add("anime")
+    if "anime" in media:
+        media.discard("videojuego")  # nunca van juntos
+    elif not media:
+        media.add("videojuego" if re.search(r"\bvideojuego\b", title, re.IGNORECASE) else "sin_clasificar")
 
     # Tipo de tema / colaboración
     format_tags: list[str] = []
@@ -811,6 +830,12 @@ def run(api_key: str, full_scan: bool = False, max_per_channel: int | None = Non
         if owner:
             raps_by_id[video["id"]] = classify_video(video, *owner, overrides)
             existing_discarded.pop(video["id"], None)
+    # Reclasificar TODO el catálogo con las reglas actuales (sin gastar cuota)
+    for vid, r in list(raps_by_id.items()):
+        video = {"id": vid, "snippet": {"title": r["title"], "publishedAt": r.get("published_at", "")},
+                 "contentDetails": {"duration": f"PT{r.get('duration_seconds', 0)}S"}}
+        raps_by_id[vid] = classify_video(video, r["channel_name"], r.get("group", ""), overrides)
+
     for vid, tags in overrides.get("tag_overrides", {}).items():
         if vid in raps_by_id and tags:
             r = raps_by_id[vid]
