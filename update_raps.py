@@ -528,6 +528,8 @@ def evaluate_video(
     live_details = video.get("liveStreamingDetails") or {}
 
     title = snippet.get("title", "")
+    if re.search(r"\b(review|unboxing|reacciona|curiosidades|quedada|videoblog|casilla de correo)\b", title, re.IGNORECASE):
+        return False, "no_es_rap"
     category_id = str(snippet.get("categoryId", ""))
     live_status = snippet.get("liveBroadcastContent", "none")
     duration_sec = parse_iso8601_duration(content.get("duration", ""))
