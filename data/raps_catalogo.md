@@ -1,8 +1,8 @@
 # Catálogo de Raps para Tic-Tac-Toe
 
-> Última actualización: **2026-12-29 04:26 UTC** · Total de raps indexados: **3041**
+> Última actualización: **2026-12-29 04:43 UTC** · Total de raps indexados: **3015**
 
-## Rapperland (7 canales · 603 raps)
+## Rapperland (7 canales · 600 raps)
 
 ### Keyto (125)
 
@@ -132,7 +132,7 @@
 - [Keyto - Cerca de ti](https://www.youtube.com/watch?v=X0HOs1BAF7E) | Keyto - sin_clasificar - 3 a 5 minutos - 2017 - solitario
 - [DEATH NOTE RAP - Soy la justicia | Keyto](https://www.youtube.com/watch?v=DLL98gpXva4) | Keyto - anime - deathnote - 3 a 5 minutos - 2017 - solitario
 
-### Nyako (155)
+### Nyako (154)
 
 - [Santa Claus - Nyako | Chainsaw Man](https://www.youtube.com/watch?v=pUrrlgs3-is) | Nyako - anime - chainsawman - 3 a 5 minutos - 2026 - solitario
 - [Platónico - Nyako (Prod. by Matthew May) | Rompiendo el hielo](https://www.youtube.com/watch?v=BvovLDC6MAo) | Nyako - sin_clasificar - menos de 3 minutos - 2026 - solitario
@@ -157,7 +157,6 @@
 - [También Lloro - Nyako (Prod. by Matthew May) | Jujutsu Kaisen (Yaga & Panda)](https://www.youtube.com/watch?v=Qx1j5lt4EpM) | Nyako - anime - jujutsukaisen - menos de 3 minutos - 2026 - solitario
 - [Ciclo de Odio - Nyako (Prod. by GAXILLIC) | Jujutsu Kaisen Modulo (Yuka)](https://www.youtube.com/watch?v=r56Obtm2d2Q) | Nyako - anime - jujutsukaisen - menos de 3 minutos - 2026 - solitario
 - [Rival - Nyako (Prod. by bonnierogerr) | Umamusume: Cinderella Gray (Oguri Cap)](https://www.youtube.com/watch?v=7SV5Jpmcw7E) | Nyako - sin_clasificar - menos de 3 minutos - 2026 - solitario
-- [Ratón de ciudad. Sala metrónomo, Santiago de Chile. 15 de Marzo ❤️](https://www.youtube.com/watch?v=IAWYP7HWAKk) | Nyako - sin_clasificar - menos de 3 minutos - 2026 - solitario
 - [Tu Religión 🙏 - Nyako ft. Rapperland (Prod. by AT BOY)](https://www.youtube.com/watch?v=USHySps5qkA) | Nyako - sin_clasificar - 3 a 5 minutos - 2026 - colaboracion
 - [Antídoto - Nyako ft. Keyto (Prod. by Gian Beat & DjGlass) | Kusuriya no Hitorigoto (Jinshi & Maomao)](https://www.youtube.com/watch?v=UpG0rI9Q0Bc) | Nyako - sin_clasificar - 3 a 5 minutos - 2026 - colaboracion
 - [Antología - Nyako ft. Varios Artistas (Prod. by bonnierogerr) | Jujutsu Kaisen (Kenjaku)](https://www.youtube.com/watch?v=p68hiqY4Lzg) | Nyako - anime - jujutsukaisen - 3 a 5 minutos - 2026 - colaboracion
@@ -479,7 +478,7 @@
 - [『 Build That Wall 』~ BASTION (Zia’s Theme)【Acústico】 || Cover Español Latino](https://www.youtube.com/watch?v=lmOU0ZBNcZY) | Alice - sin_clasificar - menos de 3 minutos - 2024 - solitario - cover
 - [Look-A-Like ~ Sonic the Hedgehog OVA 【REMASTER TV SIZE】|| Cover Español Latino ~ ★ Toonsite Ending ★](https://www.youtube.com/watch?v=YF_A2JtKx7A) | Alice - videojuego - sonic - menos de 3 minutos - 2023 - solitario - cover
 
-### NeithanMc (74)
+### NeithanMc (73)
 
 - [Miedo cotidiano - NeithanMc & Minai (Prod. by Hollywood Legend)](https://www.youtube.com/watch?v=5cQtXtAFfms) | NeithanMc - sin_clasificar - 3 a 5 minutos - 2026 - solitario
 - [NO ESTÁS SOLO  - VERITY (Minecraft) -  Neithanf ft @KinoxRap](https://www.youtube.com/watch?v=RlrBGkKA3rI) | NeithanMc - videojuego - minecraft - menos de 3 minutos - 2026 - colaboracion
@@ -541,7 +540,6 @@
 - [NADA QUE PERDER - Rap Romantico (Mejores Amigos) - NeithanMc P1 (Prod. by Deoxy beats)](https://www.youtube.com/watch?v=mSdQg2G133k) | NeithanMc - sin_clasificar - 3 a 5 minutos - 2017 - solitario
 - [TOM CLANCY´S RAINBOW SIX SIEGE RAP EPICO -NeithanMc P1](https://www.youtube.com/watch?v=cKqd-LwpqZY) | NeithanMc - sin_clasificar - menos de 3 minutos - 2016 - solitario
 - [JEFF THE KILLER RAP-Origen del go to sleep- NeithanMc c/s CrombixRap, MarilynManson, Nagoshi](https://www.youtube.com/watch?v=TCMBvj4oIx0) | NeithanMc - terror - creepypasta - 3 a 5 minutos - 2016 - solitario
-- [GRACIAS - NeithanMc PlaYer1](https://www.youtube.com/watch?v=ziRiz7w5Ucs) | NeithanMc - sin_clasificar - menos de 3 minutos - 2016 - solitario
 - [INDIFERENCIA - Rap triste - NeithanMc P1](https://www.youtube.com/watch?v=NsK-8vJkNQw) | NeithanMc - sin_clasificar - menos de 3 minutos - 2016 - solitario
 - [CREEPYPASTAS VS PELICULAS DE TERROR - EPICA BATALLA DE RAP - NeithanMc PlaYer1 c/s varios](https://www.youtube.com/watch?v=Z7smfT5M81w) | NeithanMc - sin_clasificar - mas de 5 minutos - 2016 - batalla - solitario
 - [CRASH VS RAYMAN - EPICAS BATALLAS DE RAP - NeithanMc PlaYer1 c/s Néron ZL (Prod. Punyaso)](https://www.youtube.com/watch?v=QvMP4hkDoj4) | NeithanMc - sin_clasificar - 3 a 5 minutos - 2016 - batalla - solitario
@@ -556,7 +554,7 @@
 - [SKYWARS EPIC RAP - Rap Minecraft -NeithanMcPlaYer1 c/s GhostsPlay and CrombixRap](https://www.youtube.com/watch?v=bdf2l7pcO4o) | NeithanMc - videojuego - minecraft - 3 a 5 minutos - 2016 - solitario
 - [Intenta ser feliz - Rap romantico 2016 - McGaMeR700 c/s TheKillerSteven](https://www.youtube.com/watch?v=o3wyOm54Wn0) | NeithanMc - sin_clasificar - 3 a 5 minutos - 2016 - solitario
 
-### Zander (60)
+### Zander (59)
 
 - [¿Y si Aryu…? ✨🫦 #bluelock #bluelockedit #aryu  #anime #music #edit #lyrics #bluelockanime](https://www.youtube.com/watch?v=BQfXUFwcm_E) | Zander - anime - bluelock - menos de 3 minutos - 2026 - solitario
 - [Jyubei Aryu - "GLAM" ✨ | Blue Lock: Liga Neo Egoísta | ZanDeRMusic](https://www.youtube.com/watch?v=HzIFY2ROfIA) | Zander - anime - bluelock - 3 a 5 minutos - 2025 - solitario
@@ -571,7 +569,6 @@
 - [Horimiya Rap/Song ❤ ZanDeRMusic Ft. @KinoxRap |  Prod. The Optimist](https://www.youtube.com/watch?v=SWrDAMCcwKg) | Zander - sin_clasificar - 3 a 5 minutos - 2024 - colaboracion
 - [Tu Mundo - ZanDeRMusic Ft. @NyakoMusic | A Sign of Affection (De Itsuomi para Yuki)](https://www.youtube.com/watch?v=Htq0yPwZNSs) | Zander - sin_clasificar - 3 a 5 minutos - 2024 - colaboracion
 - [HÉROE SIN CAPA 💔 SONG | Itachi y Oden AMV | ZanDeRMusic (Prod.UNLUCKY)](https://www.youtube.com/watch?v=nSNdumCxM3M) | Zander - anime - naruto - menos de 3 minutos - 2024 - solitario
-- [ZanDeR 2023 - "Mi Recorrido" | (Videoblog) Recopilación](https://www.youtube.com/watch?v=51pi9GbsNuk) | Zander - sin_clasificar - mas de 5 minutos - 2024 - solitario
 - [FIVE NIGHTS AT FREDDY'S [Macro Rap] | ZanDeR ft @ZokaiMusic, @ZerOFreek, @JotaHF_Rap, @JesseActor](https://www.youtube.com/watch?v=DtGRMR7lvME) | Zander - videojuego - fnaf - 3 a 5 minutos - 2023 - colaboracion
 - [STARFIELD RAP - "A Otro Mundo" | Videoclip Oficial | ZanDeRMusic (Prod. YGOD BEATS)](https://www.youtube.com/watch?v=28h1fIJrTjQ) | Zander - sin_clasificar - menos de 3 minutos - 2023 - solitario
 - [SUKUNA RAP - "Mi Maldición" | Jujutsu Kaisen | ZanDeR ft. @ZerOFreek & @NeithanMc](https://www.youtube.com/watch?v=uXARRuwWVVU) | Zander - anime - jujutsukaisen - menos de 3 minutos - 2023 - colaboracion
@@ -628,7 +625,7 @@
 - [BABY - minai | (Dandadan: Momo Ayase)](https://www.youtube.com/watch?v=CCk1NRW20Os) | Minai - anime - dandadan - 3 a 5 minutos - 2026 - solitario
 - [CONVICCIÓN - minai | (Blue Lock: Itoshi Sae) ft. abinato](https://www.youtube.com/watch?v=wIKtjnwX6X4) | Minai - anime - bluelock - menos de 3 minutos - 2025 - colaboracion
 
-## BDS (8 canales · 1388 raps)
+## BDS (8 canales · 1379 raps)
 
 ### MegaR (172)
 
@@ -805,7 +802,7 @@
 - [IRON MAN & CAPITÁN AMÉRICA RAP - El Honor que nos hizo Héroes || MegaR ft. SoulRap](https://www.youtube.com/watch?v=Z639XxMOwDw) | MegaR - comic - marvel - 3 a 5 minutos - 2020 - colaboracion
 - [Rap de Overhaul, Pain & Rui - UN OSCURO AMANECER || MegaR ft. DarckStar, Kballero y Kyba](https://www.youtube.com/watch?v=KdAeNaiiCrc) | MegaR - sin_clasificar - 3 a 5 minutos - 2020 - colaboracion
 
-### Kballero (211)
+### Kballero (210)
 
 - [Luffy vs Katakuri (Whole Cake) | Fiesta de Caramelo | Kballero](https://www.youtube.com/watch?v=YIm7wI9d5eQ) | Kballero - anime - onepiece - mas de 5 minutos - 2026 - batalla - solitario
 - [Goku vs Bills (Dragon Ball Super) | La Batalla de los Dioses | Kballero](https://www.youtube.com/watch?v=CgXvXqPx230) | Kballero - anime - dragonball - 3 a 5 minutos - 2026 - batalla - solitario
@@ -817,7 +814,6 @@
 - [Megumi Fushiguro vs Reggie Star (Jujutsu Kaisen) | Jardín Sombrío de Quimeras | Kballero](https://www.youtube.com/watch?v=8QG79Z-J1Pw) | Kballero - anime - jujutsukaisen - 3 a 5 minutos - 2026 - batalla - solitario
 - [Karasuno vs Nekoma (Haikyu!!) | La Batalla del Basurero | Kballero](https://www.youtube.com/watch?v=uN8UAULEgnw) | Kballero - anime - haikyuu - mas de 5 minutos - 2026 - batalla - solitario
 - [Japón x Francia (Blue Lock: Mundial Sub-20) | Mecanismo de Cuervos #2 | Kballero](https://www.youtube.com/watch?v=K79dvSSpMPU) | Kballero - anime - bluelock - mas de 5 minutos - 2026 - solitario
-- [Japón x Francia - Mecanismo de Cuervos](https://www.youtube.com/watch?v=5I3utN53670) | Kballero - sin_clasificar - menos de 3 minutos - 2026 - solitario
 - [Michael Kaiser (Blue Lock) | Rosa Azul | Kballero](https://www.youtube.com/watch?v=fWbH6glLVGA) | Kballero - anime - bluelock - 3 a 5 minutos - 2026 - solitario
 - [Itadori vs Higuruma (Jujutsu Kaisen) | Sentencia de Muerte | Kballero](https://www.youtube.com/watch?v=Lx4pTIKbwqM) | Kballero - anime - jujutsukaisen - 3 a 5 minutos - 2026 - batalla - solitario
 - [Karasuno vs Inarizaki (Haikyu!!) | Festín de Monstruos | Kballero](https://www.youtube.com/watch?v=sZuOY6mluTc) | Kballero - anime - haikyuu - mas de 5 minutos - 2026 - batalla - solitario
@@ -1019,7 +1015,7 @@
 - [Liga de Villanos vs Diez Mandamientos || Kballerías de Rap || Kballero Ft.Gente bella](https://www.youtube.com/watch?v=hLGa0GNm1Bo) | Kballero - sin_clasificar - mas de 5 minutos - 2018 - batalla - colaboracion
 - [Guerreros z vs Konoha || Especial 6k || Épicas Caballerías de Rap || MACRO || ft. Muchos Artistas](https://www.youtube.com/watch?v=rPVGSZd2kEE) | Kballero - sin_clasificar - mas de 5 minutos - 2018 - batalla - colaboracion
 
-### CarRaxX (131)
+### CarRaxX (127)
 
 - [RED | Al Rojo Fuego | CarRaxX](https://www.youtube.com/watch?v=rjwotljmi2k) | CarRaxX - sin_clasificar - menos de 3 minutos - 2026 - solitario
 - [EL MEJOR INGENIERO DEL MUNDO | El loco Frontera | CarRaxX](https://www.youtube.com/watch?v=8LgISC40PLI) | CarRaxX - sin_clasificar - menos de 3 minutos - 2025 - solitario
@@ -1053,7 +1049,6 @@
 - [GUTS VS GOBLIN SLAYER RAP | CarRaxX [Prod. Gunnar Johnsén]](https://www.youtube.com/watch?v=a3ciElIhdbs) | CarRaxX - anime - berserk - menos de 3 minutos - 2019 - batalla - solitario
 - [POKÉMON RAP | CRÓNICAS DE UN MUNDO MISTERIOSO || ROJO Y AZUL || CarRaxX [Prod. Starbeats]](https://www.youtube.com/watch?v=mrln0ZmNHyo) | CarRaxX - videojuego - pokemon - 3 a 5 minutos - 2018 - solitario
 - [KIRITO VS SHIROE RAP | CarRaxX ft Midoriya Rap [Prod. Internet]](https://www.youtube.com/watch?v=ROH1pXMCMEA) | CarRaxX - anime - myheroacademia - sao - mas de 5 minutos - 2018 - batalla - colaboracion
-- [TECLADO MECÁNICO THUNDEROBOT K70, CASCOS SUPERLUX HD668B & RATÓN MOTOSPEED V70 REVIEW | CarRaxX](https://www.youtube.com/watch?v=cTFdnlJrFNM) | CarRaxX - sin_clasificar - mas de 5 minutos - 2018 - solitario
 - [KIMI NO NA WA (Your Name) RAP | CarRaxX [Prod. Lovisa Birgersson]](https://www.youtube.com/watch?v=7W_dvLghR88) | CarRaxX - sin_clasificar - 3 a 5 minutos - 2018 - solitario
 - [SORA & SHIRO VS YUGI MUTO & YAMI YUGI RAP | CarRaxX ft Angee [Prod. Jan Chmelar]](https://www.youtube.com/watch?v=3sNPr4Bn5pg) | CarRaxX - anime - yugioh - 3 a 5 minutos - 2018 - batalla - colaboracion
 - [ARTE RAP | CarRaxX [Prod. OGMBeatz]](https://www.youtube.com/watch?v=Hg9_7r6hwLA) | CarRaxX - sin_clasificar - menos de 3 minutos - 2018 - solitario
@@ -1093,7 +1088,6 @@
 - [LEFT 4 DEAD (L4D 1&2) RAP | CarRaxX [Prod. CarRaxX]](https://www.youtube.com/watch?v=IJWG7rx_tIo) | CarRaxX - sin_clasificar - 3 a 5 minutos - 2016 - solitario
 - [HIGH SCHOOL DxD RAP | CarRaxX ft. Saikore [Prod. Deoxys & Internet]](https://www.youtube.com/watch?v=NskUCp6Rr8U) | CarRaxX - sin_clasificar - 3 a 5 minutos - 2015 - colaboracion
 - [¡¡ESPECIAL 50k!! PARTE 1 RAP CON SUSCRIPTORES | CarRaxX [Prod. Sinima Beats]](https://www.youtube.com/watch?v=ttmnt6DoPQ0) | CarRaxX - sin_clasificar - menos de 3 minutos - 2015 - solitario
-- [¡¡ESPECIAL 50k!! PARTE 2 PREGUNTAS Y RIMAS | CarRaxX [Prod. Zack Hemsey]](https://www.youtube.com/watch?v=AcFMlxmG7DU) | CarRaxX - sin_clasificar - mas de 5 minutos - 2015 - solitario
 - [CLANNAD RAP | CarRaxX [Prod. MarioBeatz]](https://www.youtube.com/watch?v=K7bB_UXSwoU) | CarRaxX - sin_clasificar - 3 a 5 minutos - 2015 - solitario
 - [GANGPLANK & MISS FORTUNE RAP | CarRaxX [Prod. Deoxys]](https://www.youtube.com/watch?v=cYJsBykrZr8) | CarRaxX - sin_clasificar - menos de 3 minutos - 2015 - solitario
 - [ÁNGEL & DEMONIO RAP | CarRaxX ft. Zathia [Prod. Marzen Rouse]](https://www.youtube.com/watch?v=4zcuSKhWzao) | CarRaxX - sin_clasificar - 3 a 5 minutos - 2015 - colaboracion
@@ -1114,10 +1108,8 @@
 - [RAP DE LEAGUE OF LEGENDS (LOL) | CarRaxX ft. Saikore](https://www.youtube.com/watch?v=zbAjuWZEi4s) | CarRaxX - videojuego - leagueoflegends - 3 a 5 minutos - 2015 - colaboracion
 - [RAP TIME OF LOVE | CarRaxX](https://www.youtube.com/watch?v=h7uY6vlH3uA) | CarRaxX - sin_clasificar - 3 a 5 minutos - 2015 - solitario
 - [PIDGEOT VS STARAPTOR RAP | CarRaxX ft. Karimero [Prod. Deoxys]](https://www.youtube.com/watch?v=FEhGiq3if4s) | CarRaxX - sin_clasificar - 3 a 5 minutos - 2015 - batalla - colaboracion
-- [QUEDADA EN MADRID, ¿K COJINES IS THIS? & NEW PROYECTOS!!](https://www.youtube.com/watch?v=6NUB64Xwz9w) | CarRaxX - sin_clasificar - 3 a 5 minutos - 2015 - solitario
 - [CRASH BANDICOOT VS SONIC THE HEDGEHOG RAP | CarRaxX ft. Keiku](https://www.youtube.com/watch?v=jnzGTJ0Xf68) | CarRaxX - videojuego - sonic - menos de 3 minutos - 2015 - batalla - colaboracion
 - [RAP DE CAMINO A LA CIMA | CarRaxX ft. Nekko](https://www.youtube.com/watch?v=uYqrlCyOg38) | CarRaxX - sin_clasificar - 3 a 5 minutos - 2015 - colaboracion
-- [[INFORMACIÓN IMPORTANTE] ESPECIAL 15K + PROYECTOS](https://www.youtube.com/watch?v=8hXHXL5v9_U) | CarRaxX - sin_clasificar - mas de 5 minutos - 2015 - solitario
 - [SAO 2 GGO (Gun Gale Online) RAP | CarRaxX](https://www.youtube.com/watch?v=ZeMX5JHZgmU) | CarRaxX - sin_clasificar - menos de 3 minutos - 2015 - solitario
 - [RAP TIME TO PLAY | CarRaxX](https://www.youtube.com/watch?v=RCo4k1ej0TU) | CarRaxX - sin_clasificar - 3 a 5 minutos - 2015 - solitario
 - [RAP CÁRCEL DE EMOCIONES | CarRaxX ft. Skorpio [Prod. Deoxys]](https://www.youtube.com/watch?v=KLW2Ogzkcbo) | CarRaxX - sin_clasificar - 3 a 5 minutos - 2015 - colaboracion
@@ -1598,7 +1590,7 @@
 - [Poesia // BynMC (prod. Case-g Music)](https://www.youtube.com/watch?v=XBADN1QIo3E) | Byn - sin_clasificar - menos de 3 minutos - 2017 - solitario
 - [Monotonia // BynMC](https://www.youtube.com/watch?v=yYwVVIAKkfY) | Byn - sin_clasificar - menos de 3 minutos - 2017 - solitario
 
-### DarckStar (355)
+### DarckStar (351)
 
 - [EBENEZER - DarckStar (Animated Video)](https://www.youtube.com/watch?v=d5Q3dGK5-Zk) | DarckStar - sin_clasificar - menos de 3 minutos - 2026 - solitario
 - [¿UN SPIDER-MAN QUE ASESIN4? Midnight Spider-Man || DarckStar #marvel](https://www.youtube.com/watch?v=vRRYaVaJcjI) | DarckStar - comic - marvel - spiderman - menos de 3 minutos - 2026 - solitario
@@ -1790,7 +1782,6 @@
 - [🔥 SHIVA VS RAIDEN RAP 🔥 || El Quinto Vencedor || DarckStar ft.BynMc (Prod.Didker)](https://www.youtube.com/watch?v=iwAV68_MW_o) | DarckStar - sin_clasificar - mas de 5 minutos - 2021 - batalla - colaboracion
 - [🔥 RAIDEN TAMEEMON RAP 🔥 || El Rikishi Sin Igual || DarckStar (Prod.Didker)](https://www.youtube.com/watch?v=m6B3YNhGjJ4) | DarckStar - anime - shuumatsu - menos de 3 minutos - 2021 - solitario
 - [🔥 RIN OKUMURA RAP 🔥 || El Exorcista Azul || DarckStar (Prod.Didker)](https://www.youtube.com/watch?v=Px-ef4LV-vw) | DarckStar - sin_clasificar - 3 a 5 minutos - 2021 - solitario
-- [Simplemente, gracias. (2021)](https://www.youtube.com/watch?v=rY01-GWPwps) | DarckStar - sin_clasificar - mas de 5 minutos - 2020 - solitario
 - [🔥 ROCK LEE RAP 🔥 || El Taijutsu Perfecto || DarckStar (Prod.Didker)](https://www.youtube.com/watch?v=sBaJeGq5OcA) | DarckStar - sin_clasificar - 3 a 5 minutos - 2020 - solitario
 - [🔥 ASTA, MIDORIYA & ROCK LEE RAP 🔥 || Aunque Me Duela || DarckStar ft. Nozi & Akinno](https://www.youtube.com/watch?v=j_wDC3BfuIo) | DarckStar - anime - myheroacademia - mas de 5 minutos - 2020 - colaboracion
 - [🔥 YUJI ITADORI RAP 🔥 (Jujutsu Kaisen) || El Portador de Sukuna || DarckStar (Prod.Didker)](https://www.youtube.com/watch?v=tu6HNhDuzYg) | DarckStar - anime - jujutsukaisen - 3 a 5 minutos - 2020 - solitario
@@ -1830,7 +1821,6 @@
 - [🔥 ONE PUNCH MAN: A HERO NOBODY KNOWS RAP 🔥 || DarckStar ft.KAI (Prod.Didker)](https://www.youtube.com/watch?v=u1dIOp352PA) | DarckStar - anime - onepunchman - 3 a 5 minutos - 2020 - colaboracion
 - [🔥 GOKU BLACK, MADARA & KIRA RAP 🔥 || Yo soy un dios || DarckStar (Prod.Didker)](https://www.youtube.com/watch?v=gazo8wN4ZgM) | DarckStar - anime - naruto - dragonball - 3 a 5 minutos - 2020 - solitario
 - [🔥 ESTAROSSA RAP 🔥 || El mandamiento del amor || DarckStar (Prod.Didker)](https://www.youtube.com/watch?v=oqK0xz950gI) | DarckStar - sin_clasificar - menos de 3 minutos - 2020 - solitario
-- [Simplemente, gracias. (2020)](https://www.youtube.com/watch?v=tdE3wSBZyT0) | DarckStar - sin_clasificar - mas de 5 minutos - 2019 - solitario
 - [🔥 MELIODAS RAP 🔥 || El capitán de los 7 pecados || DarckStar (Prod.Didker)](https://www.youtube.com/watch?v=iTE1OzFkDhI) | DarckStar - anime - nanatsu - 3 a 5 minutos - 2019 - solitario
 - [❄️ INVIERNO ❄️ || DarckStar (Prod. Misery)](https://www.youtube.com/watch?v=ieL2PDhSe38) | DarckStar - sin_clasificar - 3 a 5 minutos - 2019 - solitario
 - [🔥 ESCANOR RAP 2 🔥 || El pecado más fuerte || DarckStar ft.Senner & Kballero](https://www.youtube.com/watch?v=3oXFICBTcZY) | DarckStar - anime - nanatsu - 3 a 5 minutos - 2019 - colaboracion
@@ -1856,7 +1846,6 @@
 - [🔥 JUMP FORCE MACRORAP 🔥 || TODOS LOS PERSONAJES || DarckStar ft.Varios Artistas](https://www.youtube.com/watch?v=OMrvIPRmKkU) | DarckStar - sin_clasificar - mas de 5 minutos - 2019 - colaboracion
 - [🔥 GOBLIN SLAYER EPIC RAP 🔥 || El rey de la caza || DarckStar (Prod.Deoxys beats)](https://www.youtube.com/watch?v=C7M0qVEJUMs) | DarckStar - sin_clasificar - 3 a 5 minutos - 2019 - solitario
 - [🔥 JINCHURIKIS EPIC MACRORAP (2019) 🔥 || Naruto Shippuden MACRORAP || DarckStar ft.Varios Artistas](https://www.youtube.com/watch?v=WuG1LnkE2qA) | DarckStar - anime - naruto - mas de 5 minutos - 2019 - colaboracion
-- [🔥 FELIZ 2019 🔥](https://www.youtube.com/watch?v=Qz864Vt3A7E) | DarckStar - sin_clasificar - mas de 5 minutos - 2019 - solitario
 - [💥KANEKI VS GANTA💥 (2018) || Friki Coliseo De Rap || DarckStar](https://www.youtube.com/watch?v=ZC0mB-Iky5A) | DarckStar - anime - tokyoghoul - 3 a 5 minutos - 2018 - batalla - solitario
 - [🔥RAP de TOKYO GHOUL:RE (2018)🔥 || DarckStar](https://www.youtube.com/watch?v=8MXKOScoy6c) | DarckStar - anime - tokyoghoul - 3 a 5 minutos - 2018 - solitario
 - [🔥KRATOS VS DOVAHKIIN🔥 (2018) || Friki Coliseo De Rap || DarckStar](https://www.youtube.com/watch?v=v1jMpkHvv6Y) | DarckStar - videojuego - godofwar - 3 a 5 minutos - 2018 - batalla - solitario
@@ -1886,7 +1875,6 @@
 - [TAI VS ASH || Friki Coliseo De Rap || DarckStar](https://www.youtube.com/watch?v=Nu4FdwxPTj8) | DarckStar - sin_clasificar - 3 a 5 minutos - 2017 - batalla - solitario
 - [OVERWATCH RAP || DarckStar ft. DefMatch & MimicGhost || English & Español](https://www.youtube.com/watch?v=5bC7du5m0R8) | DarckStar - videojuego - overwatch - mas de 5 minutos - 2017 - colaboracion
 - [🔥RAP de TENGEN TOPPA GURREN LAGANN (2017)🔥 || DarckStar](https://www.youtube.com/watch?v=_VDvYzpGjbw) | DarckStar - anime - kimetsu - 3 a 5 minutos - 2017 - solitario
-- [Simplemente,gracias.](https://www.youtube.com/watch?v=7QWiZ_Z0R8E) | DarckStar - sin_clasificar - mas de 5 minutos - 2016 - solitario
 - [LAXUS DREYAR RAP || Fairy tail rap || DarckStar Ft.KibaRap](https://www.youtube.com/watch?v=V9gaZkFBMO8) | DarckStar - anime - fairytail - 3 a 5 minutos - 2016 - colaboracion
 - [NARUTO VS LUFFY || Friki Coliseo De Rap || Esp.10k || DarckStar ft.BTH,IsuRMX & Ykato](https://www.youtube.com/watch?v=DoD6imKwOMY) | DarckStar - anime - naruto - onepiece - mas de 5 minutos - 2016 - batalla - colaboracion
 - [AYUDADME CON EL FRIKI COLISEO DE RAP! :D](https://www.youtube.com/watch?v=01JU4hMWUIE) | DarckStar - sin_clasificar - menos de 3 minutos - 2016 - solitario
@@ -2042,9 +2030,9 @@
 - [VVVVVV RAP - Benderu](https://www.youtube.com/watch?v=qb2e1YorN1g) | BenderCat - sin_clasificar - 3 a 5 minutos - 2016 - solitario
 - [Rufus Vs Randal Hicks. Batalla de Rap - BenderCat](https://www.youtube.com/watch?v=oWhsMzqOqmA) | BenderCat - sin_clasificar - menos de 3 minutos - 2016 - batalla - solitario
 
-## LNS (8 canales · 545 raps)
+## LNS (8 canales · 543 raps)
 
-### Lucksterr (152)
+### Lucksterr (151)
 
 - [Doctor Doom Rap | Yo soy Doom | (Marvel Comics) | Lucksterr ft. @AlaXtoring](https://www.youtube.com/watch?v=YEfF7wyEMMs) | Lucksterr - comic - videojuego - doom - marvel - 3 a 5 minutos - 2026 - colaboracion
 - [Spider-Man Rap | (Tobey Maguire) | Gracias a ti | Lucksterr](https://www.youtube.com/watch?v=PXEAUG5nQFg) | Lucksterr - comic - spiderman - 3 a 5 minutos - 2026 - solitario
@@ -2055,7 +2043,6 @@
 - [Inglaterra | (Blue Lock) | Los Creadores | MacroRap | ft. Varios Artistas](https://www.youtube.com/watch?v=sQ5OAoJ_qMg) | Lucksterr - anime - bluelock - menos de 3 minutos - 2026 - colaboracion
 - [Plantas vs Zombies: Scared | Jardín Infernal | Lucksterr](https://www.youtube.com/watch?v=2pKRzOQlbrU) | Lucksterr - videojuego - plantasvszombies - 3 a 5 minutos - 2026 - batalla - solitario
 - [Isagi Yoichi | (Blue Lock) | Heroe & Villano | ft. Varios Artistas](https://www.youtube.com/watch?v=X6WPdA7etyw) | Lucksterr - anime - bluelock - 3 a 5 minutos - 2026 - colaboracion
-- [SECUENCIA DE LANZAGUISANTES EN EL CANAL #plantasvszombies #pvz #pvz2 #pvzfusion #musica #éodan #geek](https://www.youtube.com/watch?v=8jfjO8VMMW4) | Lucksterr - sin_clasificar - menos de 3 minutos - 2026 - solitario
 - [Secuencia de Lanzaguisantes | Plantas vs Zombies | Lucksterr](https://www.youtube.com/watch?v=jjYYzM_UZnQ) | Lucksterr - videojuego - plantasvszombies - 3 a 5 minutos - 2026 - batalla - solitario
 - [Yukimiya Kenyu | (Blue Lock) | Inquebrantable | Lucksterr](https://www.youtube.com/watch?v=J3lG-ofv1iY) | Lucksterr - anime - bluelock - 3 a 5 minutos - 2026 - solitario
 - [Spider-Man | Brand New Day | Lucksterr](https://www.youtube.com/watch?v=vtiNGqNgvjI) | Lucksterr - comic - spiderman - 3 a 5 minutos - 2026 - solitario
@@ -2315,7 +2302,7 @@
 - [Team Fortress 2 Rap | "MEET THEM ALL" | KennRapp (Prod. Profetesa Beats)](https://www.youtube.com/watch?v=wO544bKB92Q) | Kenn - sin_clasificar - menos de 3 minutos - 2022 - solitario
 - [Duende Verde Rap | "DUALIDAD MALIGNA" | KennRapp (Prod. Leveller Beats x Nightone)](https://www.youtube.com/watch?v=-Zwesy8wwWs) | Kenn - comic - spiderman - 3 a 5 minutos - 2022 - solitario
 
-### Ashura (60)
+### Ashura (59)
 
 - [Reo Mikage (Blue Lock) - Te copiaré | Ashura Music](https://www.youtube.com/watch?v=llOJMNU1JsI) | Ashura - anime - bluelock - 3 a 5 minutos - 2026 - solitario
 - [Rin Itoshi (Blue Lock) - Flujo Destructor | Ashura Music](https://www.youtube.com/watch?v=qEs8uylzSUA) | Ashura - anime - bluelock - 3 a 5 minutos - 2026 - solitario
@@ -2338,7 +2325,6 @@
 - [Gojo, Geto & Yuta Rap (Jujutsu Kaisen) - GRADO ESPECIAL Feat @DexuzOfficial @AlaXtoring](https://www.youtube.com/watch?v=X6v4iQ23yYI) | Ashura - anime - jujutsukaisen - menos de 3 minutos - 2026 - colaboracion
 - [Shidou, Kunigami & Barou Rap (Blue Lock) - ANOMALÍA Feat @DexuzOfficial @CocoaRap](https://www.youtube.com/watch?v=cEt7FFSaV1c) | Ashura - anime - bluelock - 3 a 5 minutos - 2026 - colaboracion
 - [Caine & Vox Rap - SUPREMACÍA Ft @KennRapp](https://www.youtube.com/watch?v=VXXy9xkigZk) | Ashura - sin_clasificar - menos de 3 minutos - 2026 - colaboracion
-- [CURIOSIDADES DE CAINE Y VOX 🎪📺 #tadc #caine #theamazingdigitalcircus #hazbinhotel](https://www.youtube.com/watch?v=CqjKpmY1wHo) | Ashura - serie - hazbinhotel - digitalcircus - menos de 3 minutos - 2026 - solitario
 - [Jax Rap (The Amazing Digital Circus) - Juguetes Digitales](https://www.youtube.com/watch?v=VnfQ1uJ81pk) | Ashura - serie - digitalcircus - 3 a 5 minutos - 2026 - solitario
 - [Hugo Vivien Rap (Blue Lock) - Segundo Lugar](https://www.youtube.com/watch?v=gGFJ4VGLSpc) | Ashura - anime - bluelock - 3 a 5 minutos - 2026 - solitario
 - [CAINE NO PUEDE SER ELIMINADO  ❌🔥 #tadc #theamazingdigitalcircus #caine #jax](https://www.youtube.com/watch?v=-mhsdV3y2yc) | Ashura - serie - digitalcircus - menos de 3 minutos - 2026 - solitario
@@ -2613,7 +2599,7 @@
 - [ALAXTOR - CICLO ETERNO (Suguru Geto)](https://www.youtube.com/watch?v=ZccZKVCXElk) | Alaxtor - anime - jujutsukaisen - menos de 3 minutos - 2024 - solitario
 - [NO VAN A CAMBIAR | Ft. Nat Zhu](https://www.youtube.com/watch?v=vFbV-ZWdyII) | Alaxtor - sin_clasificar - 3 a 5 minutos - 2023 - colaboracion
 
-## Sin grupo (2 canales · 505 raps)
+## Sin grupo (2 canales · 493 raps)
 
 ### Kapo (23)
 
@@ -2641,17 +2627,14 @@
 - [Masacre | Deadpool Song (Marvel) | Kapo (Prod. ELLEGANTE MUSIC)](https://www.youtube.com/watch?v=90Bt5iHeX_Q) | Kapo - comic - marvel - 3 a 5 minutos - 2024 - solitario
 - [Espiral | Suguru Geto Song (Jujutsu Kaisen) | Kapo (Prod. FANTOM)](https://www.youtube.com/watch?v=7-pq6sKm79c) | Kapo - anime - jujutsukaisen - 3 a 5 minutos - 2024 - solitario
 
-### Doble Cero (482)
+### Doble Cero (470)
 
 - [Inglaterra (Blue Lock) Soldados | Doblecero Feat Varios Artistas](https://www.youtube.com/watch?v=G18qq1nGvfQ) | Doble Cero - anime - bluelock - 3 a 5 minutos - 2026 - colaboracion
-- [Prontos nos vemos México 🇲🇽](https://www.youtube.com/watch?v=RlT5crRjGZU) | Doble Cero - sin_clasificar - menos de 3 minutos - 2026 - solitario
 - [Teddy Knight (Blue Lock) | Marioneta | Doblecero Feat @DexuzOfficial & @ByakiRap](https://www.youtube.com/watch?v=5MxaI8zjcf4) | Doble Cero - anime - bluelock - 3 a 5 minutos - 2026 - colaboracion
 - [Itoshi Sae (Blue Lock)  | Tick Tack | Doblecero Feat @MegaRMusic @DarckStar Y @LucksterrRap](https://www.youtube.com/watch?v=5VCdG3FAEaA) | Doble Cero - anime - bluelock - 3 a 5 minutos - 2026 - colaboracion
 - [Ansiedad | Doblecero (Video Oficial) IF #01](https://www.youtube.com/watch?v=Z96bPUDHTUw) | Doble Cero - sin_clasificar - 3 a 5 minutos - 2026 - solitario
-- [ARGENTINA 🇦🇷 Y PERÚ 🇵🇪 👀](https://www.youtube.com/watch?v=b3OCzh2WkBA) | Doble Cero - sin_clasificar - menos de 3 minutos - 2026 - solitario
 - [BAROU  RAP | El rey del campo 👑| Blue Lock | Doblecero](https://www.youtube.com/watch?v=LnUlJ8DexbY) | Doble Cero - anime - bluelock - 3 a 5 minutos - 2025 - solitario
 - [RAP DEL ANIME 2025 (Remake) | Doblecero](https://www.youtube.com/watch?v=dqRmdZ0Ri78) | Doble Cero - anime - 3 a 5 minutos - 2025 - solitario
-- [Show con @MegaRMusic @KballeroRap y @DarckStar Compren sus entradas 🎟️](https://www.youtube.com/watch?v=bYaS0Ja_UhU) | Doble Cero - sin_clasificar - menos de 3 minutos - 2025 - colaboracion
 - [LEONIDAS VS APOLO | Record of ragnarok T3 Rap | Netflix](https://www.youtube.com/watch?v=Xxm4lCaXHEo) | Doble Cero - anime - shuumatsu - 3 a 5 minutos - 2025 - batalla - solitario
 - [TESLA VS BELCEBÚ | Record of ragnarok T3 Rap | Netflix](https://www.youtube.com/watch?v=KmDAXJAce4w) | Doble Cero - anime - shuumatsu - 3 a 5 minutos - 2025 - batalla - solitario
 - [QIN SHI HUANG VS HADES | Record of ragnarok T3 Rap | Netflix](https://www.youtube.com/watch?v=keXwNMpI15k) | Doble Cero - anime - shuumatsu - 3 a 5 minutos - 2025 - batalla - solitario
@@ -2661,16 +2644,12 @@
 - [Rap de Obito (2025) | Naruto | Doblecero](https://www.youtube.com/watch?v=bgkNkobIc-0) | Doble Cero - anime - naruto - 3 a 5 minutos - 2025 - solitario
 - [Rap de Gohan (2025) | Dragon Ball | Doblecero](https://www.youtube.com/watch?v=SRvHxQ1ofPY) | Doble Cero - anime - dragonball - 3 a 5 minutos - 2025 - solitario
 - [Rap de Gaara (2025) | Naruto | Doblecero](https://www.youtube.com/watch?v=8WpvJKvA6YI) | Doble Cero - anime - naruto - 3 a 5 minutos - 2025 - solitario
-- [Doblecero reacciona a sus pasos prohibidos en México 😨 #otakus #otakus #fnafhs](https://www.youtube.com/watch?v=Y0PdduFqr98) | Doble Cero - sin_clasificar - menos de 3 minutos - 2025 - solitario
 - [Doblecero descubre esto de Foxy 😳 se merece funa? #humor #fnafhs #otakus](https://www.youtube.com/watch?v=RTnCaZvgeKg) | Doble Cero - videojuego - fnaf - menos de 3 minutos - 2025 - solitario
 - [Doblecero reacciona al Rap de Springtrap después de 9 años 😨 #infancia #fnafhs](https://www.youtube.com/watch?v=LzKnls846H0) | Doble Cero - videojuego - fnaf - menos de 3 minutos - 2025 - solitario
 - [La canción más odiada de FNAFHS ☠️ #infancia #fnafhs #fnafhs2](https://www.youtube.com/watch?v=5Vi1h6tKNuU) | Doble Cero - sin_clasificar - menos de 3 minutos - 2025 - solitario
 - [Doblecero reacciona al Rap de los animatrónicos de FNAFHS (sale mal) Parte 1 #infancia #fnafhs](https://www.youtube.com/watch?v=nWkwSwnsjPA) | Doble Cero - sin_clasificar - menos de 3 minutos - 2025 - solitario
-- [Doblecero reacciona a su primera vez haciendo a Springtrap de FNAFHS #fnafhs #fnafhs2 #infancia](https://www.youtube.com/watch?v=nl3Bih8h8xU) | Doble Cero - videojuego - fnaf - 3 a 5 minutos - 2025 - solitario
-- [Doblecero evita el Copyright de manera épica #fnafhs #fnafhs2 #infancia](https://www.youtube.com/watch?v=2vyEHJDcBxc) | Doble Cero - sin_clasificar - menos de 3 minutos - 2025 - solitario
 - [Rap de Naruto (2025) | Doblecero](https://www.youtube.com/watch?v=Q33zdJZcBgY) | Doble Cero - anime - naruto - 3 a 5 minutos - 2025 - solitario
 - [Rap de Kakashi (2025) | Naruto | Doblecero](https://www.youtube.com/watch?v=bX0UjzbzAeM) | Doble Cero - anime - naruto - 3 a 5 minutos - 2025 - solitario
-- [Así comencé en Youtube 💀 (2008) #infancia #otakus #anime](https://www.youtube.com/watch?v=mkbuGFp40R4) | Doble Cero - anime - menos de 3 minutos - 2025 - solitario
 - [Rap de Minato (Doblecero) ⚡](https://www.youtube.com/watch?v=OnIddBWhZss) | Doble Cero - anime - naruto - menos de 3 minutos - 2025 - solitario
 - [Rap de Bardock (2025) | Dragon Ball | Doblecero](https://www.youtube.com/watch?v=3_SmMRAiE7U) | Doble Cero - anime - dragonball - 3 a 5 minutos - 2025 - solitario
 - [Rap de Black Goku (2025) | Dragon Ball  | Doblecero](https://www.youtube.com/watch?v=H2WOUTSLKuY) | Doble Cero - anime - dragonball - 3 a 5 minutos - 2025 - solitario
@@ -2867,12 +2846,10 @@
 - [RAP DE GUSTABO Y HORACIO | AURONPLAY Y PERXITAA | GTA V ROLEPLAY](https://www.youtube.com/watch?v=zldDfcNB620) | Doble Cero - videojuego - gta - 3 a 5 minutos - 2020 - solitario
 - [RAP DE HERCULES 2020 | SHUUMATSU NO VALKIRYE | Doblecero](https://www.youtube.com/watch?v=gSLPSV2q7WU) | Doble Cero - anime - shuumatsu - mas de 5 minutos - 2020 - solitario
 - [RAP ESPADACHINES DEL ANIME (2020) | Doblecero](https://www.youtube.com/watch?v=O59QjUZagqQ) | Doble Cero - anime - 3 a 5 minutos - 2020 - solitario
-- [TUVE UN HIJO! SUSCRÍBETE A SU CANAL! D2Ø](https://www.youtube.com/watch?v=lmUxdl5ciW4) | Doble Cero - sin_clasificar - menos de 3 minutos - 2020 - solitario
 - [RAP DE VEGETA Y ESCANOR "ORGULLO" 2020 | DRAGON BALL - NANATSU NO TAIZAI | Doblecero](https://www.youtube.com/watch?v=3YbeFsHeXCY) | Doble Cero - anime - dragonball - nanatsu - mas de 5 minutos - 2020 - solitario
 - [RAP DE JACK EL DESTRIPADOR 2020 | SHUUMATSU NO VALKYRIE |    Doblecero](https://www.youtube.com/watch?v=rKbkCcb6P2Y) | Doble Cero - anime - shuumatsu - mas de 5 minutos - 2020 - solitario
 - [RAP DE ENDEAVOR 2020 | BOKU NO HERO | Doblecero](https://www.youtube.com/watch?v=PQFubgjgJt8) | Doble Cero - anime - myheroacademia - mas de 5 minutos - 2020 - solitario
 - [RAP "MALTRATO" 2020 | Kaisernooryam "Amor"](https://www.youtube.com/watch?v=oChrCvrWjj8) | Doble Cero - sin_clasificar - mas de 5 minutos - 2020 - solitario
-- [NUEVO PROYECTO MUSICAL: D2Ø (SUSCRÍBETE Y APOYA EL CANAL)](https://www.youtube.com/watch?v=9-cIUbdC31k) | Doble Cero - sin_clasificar - menos de 3 minutos - 2020 - solitario
 - [RAP DE BAN 2020 | NANATSU NO TAIZAI | Doblecero](https://www.youtube.com/watch?v=X7e2MRXLQWk) | Doble Cero - anime - nanatsu - mas de 5 minutos - 2020 - solitario
 - [RAP DE ELIZABETH 2020 | NANATSU NO TAIZAI |  Doblecero](https://www.youtube.com/watch?v=vUJSC-cKMok) | Doble Cero - anime - nanatsu - mas de 5 minutos - 2020 - solitario
 - [RAP DE EYELESS JACK 2020 | CREEPYPASTA | Doblecero](https://www.youtube.com/watch?v=kr_yIfu4neg) | Doble Cero - terror - creepypasta - 3 a 5 minutos - 2020 - solitario
@@ -2965,7 +2942,6 @@
 - [RAP DE HAISE 2018 | TOKYO GHOUL RE | Doblecero](https://www.youtube.com/watch?v=SGTZmkFpaZU) | Doble Cero - anime - tokyoghoul - mas de 5 minutos - 2018 - solitario
 - [BOB ESPONJA ANIME OPENING 2  ESPAÑOL LATINO (4X3)](https://www.youtube.com/watch?v=D7GMhg6WQaI) | Doble Cero - anime - menos de 3 minutos - 2018 - solitario
 - [GOKU ULTRA INSTINTO VS VEGETA FULL POWER 2018|  RAP VERSUS | Doblecero Feat Ivangel](https://www.youtube.com/watch?v=fgkOY-96FSY) | Doble Cero - anime - dragonball - mas de 5 minutos - 2018 - batalla - colaboracion
-- [COMO SUBIR TU AUTOESTIMA | #Palabras de apoyo 1](https://www.youtube.com/watch?v=7uxVwUxTbTM) | Doble Cero - sin_clasificar - mas de 5 minutos - 2018 - solitario
 - [RAP DE MAJIN BUU 2018 | DRAGON BALL Z | Doblecero](https://www.youtube.com/watch?v=ZGVP9MuVSsM) | Doble Cero - anime - dragonball - mas de 5 minutos - 2018 - solitario
 - [RAP DE MELIODAS 2018 | NANATSU NO TAIZAI | Doblecero](https://www.youtube.com/watch?v=S6RndlrGrPA) | Doble Cero - anime - nanatsu - mas de 5 minutos - 2018 - solitario
 - [RAP DE URARAKA 2018 | BOKU NO HERO ACADEMIA | Doblecero](https://www.youtube.com/watch?v=15S_4MXJZs8) | Doble Cero - anime - myheroacademia - mas de 5 minutos - 2018 - solitario
@@ -3043,7 +3019,6 @@
 - [RAP DE ASH 2017  | POKEMON  | Doblecero](https://www.youtube.com/watch?v=tMvCGENaZlE) | Doble Cero - videojuego - pokemon - 3 a 5 minutos - 2017 - solitario
 - [RAP DE HINATA 2017 | NARUTO | Doblecero Feat Piyoasdf](https://www.youtube.com/watch?v=5ycAEqcBqZk) | Doble Cero - anime - naruto - haikyuu - mas de 5 minutos - 2017 - colaboracion
 - [RAP DE LUCY 2017 | FAIRY TAIL | Doblecero](https://www.youtube.com/watch?v=dC8mzd0-KZY) | Doble Cero - anime - fairytail - cyberpunk - 3 a 5 minutos - 2017 - solitario
-- [CASILLA DE CORREO Y REDES SOCIALES!!](https://www.youtube.com/watch?v=da1y_5HEK_g) | Doble Cero - sin_clasificar - menos de 3 minutos - 2017 - solitario
 - [RAP DE GOKU (2017) | DRAGON BALL SUPER | Doblecero](https://www.youtube.com/watch?v=L9JLIZ_4zqo) | Doble Cero - anime - dragonball - 3 a 5 minutos - 2016 - solitario
 - [RAP DE NAVIDAD (2016) | Doblecero, Kinox, Mediyak & Isu Rmx](https://www.youtube.com/watch?v=viAGp6YydA4) | Doble Cero - sin_clasificar - mas de 5 minutos - 2016 - solitario
 - [KATEKYO HITMAN REBORN RAP (2015)  Doblecero](https://www.youtube.com/watch?v=yOAxJFsT1Ss) | Doble Cero - sin_clasificar - 3 a 5 minutos - 2016 - solitario
@@ -3119,7 +3094,6 @@
 - [TOKYO GHOUL RAP ( HIP HOP REMIX)](https://www.youtube.com/watch?v=z4w4JcIo41I) | Doble Cero - anime - tokyoghoul - menos de 3 minutos - 2014 - solitario - remix
 - [Naruto Shippuden Opening 10 [ FULL ] Español Latino ~ New Song](https://www.youtube.com/watch?v=Qn3pd0iXKu0) | Doble Cero - anime - naruto - 3 a 5 minutos - 2014 - solitario
 - [Crossing Field SAO RAP VERSION (ESPAÑOL)](https://www.youtube.com/watch?v=G5NxEL2q304) | Doble Cero - sin_clasificar - menos de 3 minutos - 2014 - solitario
-- [Los Panaderos Del Zodiaco ( PARODIA)](https://www.youtube.com/watch?v=DgkLG-_KtOQ) | Doble Cero - sin_clasificar - menos de 3 minutos - 2014 - solitario - parodia
 - [ONE OK ROCK - Etcetera ( Cover Español )](https://www.youtube.com/watch?v=uRfMmu_BgYo) | Doble Cero - sin_clasificar - 3 a 5 minutos - 2014 - solitario - cover
 - [D- Grayman Opening 4 [ FULL ] Español Latino ~ Gekidou](https://www.youtube.com/watch?v=U-ueLv1ADKc) | Doble Cero - sin_clasificar - 3 a 5 minutos - 2014 - solitario
 - [Death Note Opening 1 [ FULL ] Español Latino ~ The World](https://www.youtube.com/watch?v=nH0BfIG5uCI) | Doble Cero - anime - deathnote - 3 a 5 minutos - 2014 - solitario
