@@ -201,7 +201,7 @@ function apply(a,who){
   S.wrong=null;S.last=null;S.line=null;
   if(a.type=='move'){
     const r=pool.find(x=>x.video_id==a.id),i=a.cell;
-    if(!r||S.cells[i]||S.cells.some(c=>c&&c.id==a.id))return;
+    if(!r||S.cells[i])return;
     if(fits(r,S.rows[Math.floor(i/3)])&&fits(r,S.cols[i%3])){
       S.cells[i]={p:who,id:a.id,title:r.title};S.last=i;S.info='✅ '+r.title;
       const line=LINES.find(l=>l.every(k=>S.cells[k]&&S.cells[k].p==who));
@@ -284,7 +284,7 @@ function show(){
 }
 function bot(){
   const free=[...Array(9).keys()].filter(i=>!S.cells[i]);
-  const options=i=>pool.filter(r=>fits(r,S.rows[Math.floor(i/3)])&&fits(r,S.cols[i%3])&&!S.cells.some(c=>c&&c.id==r.video_id));
+  const options=i=>pool.filter(r=>fits(r,S.rows[Math.floor(i/3)])&&fits(r,S.cols[i%3]));
   const can=free.filter(i=>options(i).length);
   const completes=p=>can.find(i=>LINES.some(l=>l.includes(i)&&l.every(k=>k==i||(S.cells[k]&&S.cells[k].p==p))));
   const [hit,smart]={easy:[.4,0],medium:[.65,.6],hard:[.92,1]}[mode];
@@ -296,7 +296,7 @@ function bot(){
 function search(){
   const q=plain($('q').value).trim();
   if(!q){$('list').replaceChildren();return}
-  const found=pool.filter(r=>{const t=plain(r.title);return (q.length==1?t.startsWith(q):t.includes(q))&&!S.cells.some(c=>c&&c.id==r.video_id)})
+  const found=pool.filter(r=>{const t=plain(r.title);return (q.length==1?t.startsWith(q):t.includes(q))})
     .sort((a,b)=>plain(a.title).localeCompare(plain(b.title)));
   const items=found.slice(0,100).map(r=>{const b=el('button');b.append(thumb(r.video_id),el('span','',`${r.title} — ${r.channel_name}`));b.firstChild.loading='lazy';
     b.onclick=()=>{if(S.over||!(mode=='local'||S.turn==me))return;
