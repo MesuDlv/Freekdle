@@ -84,6 +84,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .timer small{font-size:clamp(8px,2.2vw,11px);letter-spacing:1.5px;text-transform:uppercase;color:#8aa0c4}.timer b{font-size:clamp(10px,2.8vw,15px);font-weight:500}
 .winline{height:12px;margin-top:-1px;background:linear-gradient(90deg,#22d3ee,#fff,#f0abfc);box-shadow:0 0 8px #fff,0 0 24px #22d3ee,0 0 44px #d946ef}
 #auto{color:#8aa0c4;margin:0 0 8px}
+#ask{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:7;width:min(340px,90vw);background:#101b30;border:2px solid #22d3ee;border-radius:20px;padding:8px 14px 14px;box-shadow:0 0 40px #22d3ee88;animation:pop2 .35s}
+@keyframes pop2{from{opacity:0;margin-bottom:-40px}}
+#yes,#no{border:0;border-radius:999px;font-weight:800;color:#06101f;padding:11px 20px;background:#4ade80}#no{background:#fb7185}
 </style></head><body>
 <h1>TIC TAC <span>FREEK</span></h1>
 <div class="box" id="setup">
@@ -110,6 +113,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </div>
 <div id="modal" class="hidden"><div class="card"><div id="micon"></div><div id="mtitle"></div><p id="mscore"></p><p id="auto"></p>
   <button class="main" id="next">Siguiente ronda</button><button id="close">Ver tablero</button></div></div>
+<div id="ask" class="hidden"><p>🔄 Tu amigo quiere <b>cambiar el tablero</b></p><button id="yes">✓ Aceptar</button><button id="no">✕ Rechazar</button></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const $=id=>document.getElementById(id), TURN=60;
@@ -165,7 +169,8 @@ const label=id=>{const v=id.slice(2);if(id[0]=='v')return VIEWS[v][0];if(id[0]==
 async function load(){
   const get=(u,d)=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():d).catch(()=>d);
   [raps,channels,avatars]=await Promise.all([get('data/raps.json',[]),get('channels.json',{}),get('data/avatars.json',{})]);
-  raps=raps.map(enrich);
+  const out=(await get('manual_overrides.json',{})).exclude_ids||[];
+  raps=raps.filter(r=>!out.includes(r.video_id)).map(enrich);
   for(const [g,list] of Object.entries(channels)){
     const fs=el('div','group'),lg=el('label','title'),all=el('input');all.type='checkbox';all.checked=true;
     lg.append(all,g);fs.append(lg);
@@ -292,7 +297,7 @@ function show(){
       let n=3;const msg=()=>$('auto').textContent=`Siguiente ronda en ${n}…`;msg();
       autoT=setInterval(()=>{if(--n>0)msg();else{clearInterval(autoT);if(mode!='guest')apply({type:'new'})}},1000)},S.line?1100:500)}
   if(S.wrong)fail(S.info,S.wrong);
-  $('skip').disabled=S.over||!mine;$('new').classList.toggle('hidden',mode=='guest');
+  $('skip').disabled=S.over||!mine;$('new').classList.toggle('hidden',mode=='guest'&&S.over);$('new').disabled=false;$('ask').classList.add('hidden');
   clearInterval(clock);clearTimeout(botT);end=Date.now()+TURN*1000;
   const tick=()=>{const t=Math.max(0,Math.ceil((end-Date.now())/1000));
     num.textContent=S.over?'🏁':t;clockBox.style.setProperty('--p',S.over?0:t/TURN);clockBox.classList.toggle('low',!S.over&&t<=10);
@@ -325,7 +330,26 @@ function search(){
 }
 $('q').oninput=search;
 $('skip').onclick=()=>act({type:'skip'});
-$('new').onclick=$('next').onclick=()=>apply({type:'new'});
+$('next').onclick=()=>apply({type:'new'});
+$('new').onclick=()=>{
+  if(!online()||S.over){apply({type:'new'});return}
+  if(!conn)return;
+  conn.send({type:'ask',n:S.n});$('new').disabled=true;$('new').textContent='⏳ Esperando respuesta…';
+};
+function answer(ok){
+  $('ask').classList.add('hidden');conn.send({type:'answer',ok,n:S.n});
+  if(ok&&mode=='host')apply({type:'new'});
+}
+$('yes').onclick=()=>answer(true);$('no').onclick=()=>answer(false);
+// Devuelve true si el mensaje era sobre cambiar de tablero
+function vote(m){
+  if(m.type!='ask'&&m.type!='answer')return false;
+  if(m.n!=S.n||S.over)return true;
+  if(m.type=='ask'){$('ask').classList.remove('hidden');navigator.vibrate?.(100)}
+  else if(m.ok){if(mode=='host')apply({type:'new'})}
+  else{$('new').disabled=false;$('new').textContent='✕ Rechazado · pedir otra vez'}
+  return true;
+}
 $('close').onclick=()=>{clearInterval(autoT);$('modal').classList.add('hidden')};
 $('exit').onclick=()=>location.reload();
 $('play').onclick=()=>{mode=$('mode').value;me=0;setPool(chosen());S=null;if(newRound())show()};
@@ -340,7 +364,7 @@ $('host').onclick=()=>{
   peer.on('open',()=>{$('bigcode').textContent=code;$('room').classList.remove('hidden');$('msg').textContent='Comparte el código y espera aquí a tu amigo…';$('copy').onclick=()=>navigator.clipboard.writeText(code).then(()=>$('copy').textContent='✅ Copiado')});
   peer.on('error',()=>$('msg').textContent='No se pudo crear la sala, intenta otra vez.');
   peer.on('connection',c=>{if(conn){c.on('open',()=>c.close());return}conn=c;
-    c.on('open',()=>sync());c.on('data',a=>apply(a,1));c.on('close',lost)});
+    c.on('open',()=>sync());c.on('data',a=>{if(!vote(a)&&a.type!='new')apply(a,1)});c.on('close',lost)});
 };
 $('join').onclick=()=>{
   $('room').classList.add('hidden');
@@ -348,7 +372,7 @@ $('join').onclick=()=>{
   mode='guest';me=1;$('msg').textContent='Conectando…';peer?.destroy();peer=new Peer();
   peer.on('error',()=>$('msg').textContent='No encontré esa sala.');
   peer.on('open',()=>{conn=peer.connect(PREFIX+code,{reliable:true});
-    conn.on('data',m=>{S=m.S;setPool(S.names);show()});conn.on('close',lost)});
+    conn.on('data',m=>{if(vote(m))return;S=m.S;setPool(S.names);show()});conn.on('close',lost)});
 };
 load();
 </script></body></html>
