@@ -140,7 +140,9 @@ function enrich(r){
 const ICONS={y:'📅',d:'⏱️',anime:'🎌',videojuego:'🎮',solitario:'🎤',colaboracion:'🤝'};
 // Portada de una serie: la miniatura de uno de sus raps (la misma para los dos jugadores)
 const HERO={myheroacademia:/deku|midoriya/,naruto:/naruto uzumaki|rap de naruto|naruto rap/,bluelock:/isagi/,onepiece:/luffy/,dragonball:/goku/,jujutsukaisen:/gojo/,kimetsu:/tanjiro/,shingeki:/eren/,chainsawman:/denji/,bleach:/ichigo/,sololeveling:/jin ?woo/,blackclover:/asta/,hunterxhunter:/\bgon\b/};
-const cover=f=>{const own=raps.filter(r=>r.franchises.length==1&&r.franchises[0]==f),solo=own.filter(r=>!/\bvs\b|cypher|batalla/i.test(r.title));
+// Portadas fijadas a mano: serie -> id del video de YouTube
+const COVERS={myheroacademia:'RlWk1EK9Z2k'};
+const cover=f=>{if(COVERS[f])return COVERS[f];const own=raps.filter(r=>r.franchises.length==1&&r.franchises[0]==f),solo=own.filter(r=>!/\bvs\b|cypher|batalla/i.test(r.title));
   return(solo.find(r=>HERO[f]?.test(plain(r.title)))||solo[0]||own[0]||raps.find(r=>r.franchises.includes(f)))?.video_id};
 // Una categoría es "tipo:valor"
 const fits=(r,id)=>{const [t,v]=[id[0],id.slice(2)];return t=='a'?r.channel_name==v:r.tags.map(String).includes(v)};
