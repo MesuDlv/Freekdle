@@ -137,7 +137,7 @@ function enrich(r){
   else{tags.delete('videojuego');if(game){tags.add('videojuego');tags.delete('anime')}}
   return{...r,franchises:[...f],tags:[...tags]};
 }
-const ICONS={v:'👁️',y:'📅',d:'⏱️',anime:'🎌',videojuego:'🎮',solitario:'🎤',colaboracion:'🤝'};
+const ICONS={v:'👁️',e:'🗓️',g:'👥',b:'⚔️',c:'🔥',m:'😈',y:'📅',d:'⏱️',anime:'🎌',videojuego:'🎮',solitario:'🎤',colaboracion:'🤝'};
 // Portada de una serie: la miniatura de uno de sus raps (la misma para los dos jugadores)
 const HERO={myheroacademia:/deku|midoriya/,naruto:/naruto uzumaki|rap de naruto|naruto rap/,bluelock:/isagi/,onepiece:/luffy/,dragonball:/goku/,jujutsukaisen:/gojo/,kimetsu:/tanjiro/,shingeki:/eren/,chainsawman:/denji/,bleach:/ichigo/,sololeveling:/jin ?woo/,blackclover:/asta/,hunterxhunter:/\bgon\b/};
 // Portadas fijadas a mano: serie -> id del video de YouTube
@@ -147,9 +147,20 @@ const cover=f=>{if(COVERS[f])return COVERS[f];const own=raps.filter(r=>r.franchi
 // Casillas de vistas: [texto, mínimo, máximo]
 const VIEWS={m50:['Más de 50K vistas',5e4,Infinity],m100:['Más de 100K vistas',1e5,Infinity],m500:['Más de 500K vistas',5e5,Infinity],m1000:['Más de 1M de vistas',1e6,Infinity],l50:['Menos de 50K vistas',0,5e4],l200:['Menos de 200K vistas',0,2e5]};
 const short=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'K':String(n);
+const VILLANO=/villan[oa]|sukuna|madara|all for one|muzan|aizen|freezer|frieza|zamasu|black goku|makima|doflamingo|kaido\b|barbanegra|akainu|orochimaru|obito|mahito|kenjaku|shigaraki|\bdabi\b|akaza|\bdouma\b|kokushibo|hisoka|chrollo|meruem|griffith|dio brando|johan liebert/;
+// Épocas: [texto, desde, antes de]
+const ERAS={a2021:['Antes de 2021',0,2021],a2023:['Antes de 2023',0,2023],d2023:['De 2023 en adelante',2023,9999],d2025:['De 2025 en adelante',2025,9999]};
+const GROUPS=['BDS','LNS','Rapperland'];
+// Casillas especiales disponibles con los artistas elegidos, agrupadas por tipo
+function specials(){
+  const groups=GROUPS.filter(g=>pool.some(r=>r.group==g));
+  return {groups:groups.length>1?groups.map(g=>'g:'+g).filter(id=>pool.filter(r=>fits(r,id)).length>=3):[],rows:[Object.keys(VIEWS).map(k=>'v:'+k),Object.keys(ERAS).map(k=>'e:'+k),['b:vs'],['c:cypher'],['m:villano']]
+    .map(ids=>ids.filter(id=>pool.filter(r=>fits(r,id)).length>=3)).filter(ids=>ids.length)};
+}
 // Una categoría es "tipo:valor"
-const fits=(r,id)=>{const [t,v]=[id[0],id.slice(2)];if(t=='v')return r.views!=null&&r.views>=VIEWS[v][1]&&r.views<VIEWS[v][2];return t=='a'?r.channel_name==v:r.tags.map(String).includes(v)};
-const label=id=>{const v=id.slice(2);if(id[0]=='v')return VIEWS[v][0];if(id[0]=='a')return v;if(id[0]=='y')return 'Año '+v;if(id[0]=='f')return 'Rap de '+(NAMES[v]||v);return v};
+const fits=(r,id)=>{const [t,v]=[id[0],id.slice(2)];if(t=='e')return Number(r.year)>=ERAS[v][1]&&Number(r.year)<ERAS[v][2];if(t=='g')return r.group==v;
+  if(t=='b')return /\bvs\b/.test(plain(r.title));if(t=='c')return plain(r.title).includes('cypher');if(t=='m')return VILLANO.test(plain(r.title));if(t=='v')return r.views!=null&&r.views>=VIEWS[v][1]&&r.views<VIEWS[v][2];return t=='a'?r.channel_name==v:r.tags.map(String).includes(v)};
+const label=id=>{const v=id.slice(2);if(id[0]=='v')return VIEWS[v][0];if(id[0]=='e')return ERAS[v][0];if(id[0]=='g')return 'Grupo '+v;if(id[0]=='b')return 'Batalla (VS)';if(id[0]=='c')return 'Cypher';if(id[0]=='m')return 'Rap de villano';if(id[0]=='a')return v;if(id[0]=='y')return 'Año '+v;if(id[0]=='f')return 'Rap de '+(NAMES[v]||v);return v};
 
 async function load(){
   const get=(u,d)=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():d).catch(()=>d);
@@ -180,12 +191,14 @@ function makeBoard(){
   pool.forEach(r=>{(r.franchises||[]).forEach(f=>themes.add('f:'+f));themes.add('y:'+r.year);themes.add('d:'+r.duration_bucket);
     r.tags.forEach(t=>{if(['colaboracion','solitario','anime','videojuego'].includes(t))themes.add('t:'+t)})});
   const useful=[...themes].filter(id=>pool.filter(r=>fits(r,id)).length>=3);
-  const views=Object.keys(VIEWS).map(k=>'v:'+k).filter(id=>pool.filter(r=>fits(r,id)).length>=3);
+  const kinds=specials();
   for(let n=0;n<6000;n++){
     const many=artists.length>=3;
     const cols=shuffle(many?artists:[...useful,...artists]).slice(0,3);
     const rows=shuffle(useful.filter(x=>!cols.includes(x))).slice(0,3);
-    if(views.length&&rows.length==3&&Math.random()<.7)rows[Math.floor(Math.random()*3)]=rnd(views); // como mucho una
+    // 1 o 2 casillas especiales, de tipos distintos
+    if(rows.length==3&&n<4000){const picks=shuffle(kinds.rows).slice(0,Math.random()<.5?1:2),at=shuffle([0,1,2]);picks.forEach((k,j)=>rows[at[j]]=rnd(k))}
+    if(cols.length==3&&n<3000&&kinds.groups.length&&Math.random()<.6)cols[Math.floor(Math.random()*3)]=rnd(kinds.groups);
     if(cols.length==3&&rows.length==3&&rows.every(a=>cols.every(b=>pool.some(r=>fits(r,a)&&fits(r,b)))))return{rows,cols};
   }
   return null;
