@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tic Tac Freek</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#0b111f;color:#e8eefc;font:15px system-ui,sans-serif;text-align:center;padding:16px}
 h1{font-size:38px;margin:8px 0 18px;color:#4caf50}h1 span{color:#22d3ee}a{color:#8aa0c4}
@@ -73,9 +74,16 @@ hr{border:0;border-top:1px solid #1f3a5f;margin:12px 0}
 #skip:disabled{filter:grayscale(1);opacity:.4;cursor:not-allowed;box-shadow:none}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #board{position:relative}
-.winline{position:absolute;height:10px;border-radius:10px;background:#fde047;box-shadow:0 0 20px #fde047;transform-origin:0 50%;z-index:2;animation:draw .8s .2s both}
+.winline{position:absolute;height:10px;border-radius:10px;background:#fde047;box-shadow:0 0 20px #fde047;transform-origin:0 50%;z-index:2;animation:draw .35s cubic-bezier(.2,.9,.3,1) both}
 @keyframes draw{from{transform:rotate(var(--r)) scaleX(0)}to{transform:rotate(var(--r)) scaleX(1)}}
 .c.win{box-shadow:0 0 22px #fde047;animation:glow .6s ease-in-out infinite alternate}@keyframes glow{to{filter:brightness(1.35)}}
+.timer{--k:#22d3ee;--p:1;position:relative;font-family:Oswald,system-ui,sans-serif;gap:1px;isolation:isolate;border:0;background:conic-gradient(var(--k) calc(var(--p)*360deg),#1f3a5f 0)}
+.timer.t1{--k:#f97316}.timer.low{--k:#f43f5e}
+.timer::before{content:"";position:absolute;inset:5px;border-radius:7px;background:#0d1b30;z-index:-1}
+.timer .num{font-size:clamp(30px,11vw,62px);font-weight:700;line-height:1.05;color:var(--k);font-variant-numeric:tabular-nums}
+.timer small{font-size:clamp(8px,2.2vw,11px);letter-spacing:1.5px;text-transform:uppercase;color:#8aa0c4}.timer b{font-size:clamp(10px,2.8vw,15px);font-weight:500}
+.winline{height:12px;margin-top:-1px;background:linear-gradient(90deg,#22d3ee,#fff,#f0abfc);box-shadow:0 0 8px #fff,0 0 24px #22d3ee,0 0 44px #d946ef}
+#auto{color:#8aa0c4;margin:0 0 8px}
 </style></head><body>
 <h1>TIC TAC <span>FREEK</span></h1>
 <div class="box" id="setup">
@@ -94,20 +102,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <p id="msg">Cargando raps…</p><a href="index.html">← Volver</a>
 </div>
 <div class="box hidden" id="game">
-  <div id="score"></div><div id="status"></div>
+  
   <div id="hint"></div>
   <div id="board"></div>
   <input type="text" id="q" placeholder="Busca el rap por su nombre…" autocomplete="off"><div id="list"></div>
   <button id="skip">⏭ Saltar turno</button><button id="new">↻ Nuevo tablero</button><button id="exit">✕ Salir</button>
 </div>
-<div id="modal" class="hidden"><div class="card"><div id="micon"></div><div id="mtitle"></div><p id="mscore"></p>
+<div id="modal" class="hidden"><div class="card"><div id="micon"></div><div id="mtitle"></div><p id="mscore"></p><p id="auto"></p>
   <button class="main" id="next">Siguiente ronda</button><button id="close">Ver tablero</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const $=id=>document.getElementById(id), TURN=60;
 const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const NAMES={devilman:'Devilman',theboxer:'The Boxer',overwatch:'Overwatch',plantasvszombies:'Plantas vs Zombies',neverland:'Neverland',mashle:'Mashle',hellsparadise:'Hell’s Paradise',nanatsu:'Nanatsu no Taizai',shuumatsu:'Ragnarok',konosuba:'Konosuba',higurashi:'Higurashi',windbreaker:'Wind Breaker',noragami:'Noragami',bocchi:'Bocchi the Rock',bluelock:'Blue Lock',onepiece:'One Piece',dragonball:'Dragon Ball',jujutsukaisen:'Jujutsu Kaisen',shingeki:'Shingeki',myheroacademia:'My Hero',chainsawman:'Chainsaw Man',sololeveling:'Solo Leveling',hunterxhunter:'Hunter x Hunter',kimetsu:'Kimetsu',blackclover:'Black Clover',onepunchman:'One Punch Man',deathnote:'Death Note',tokyorevengers:'Tokyo Revengers',fnaf:'FNAF'};
-let raps=[],channels={},avatars={},S=null,pool=[],sel=null,mode,me=0,conn=null,peer=null,clock=null,botT=null,end=0,pick=null,winT=null;
+let raps=[],channels={},avatars={},S=null,pool=[],sel=null,mode,me=0,conn=null,peer=null,clock=null,botT=null,end=0,pick=null,winT=null,autoT=null;
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -131,7 +139,9 @@ function enrich(r){
 }
 const ICONS={y:'📅',d:'⏱️',anime:'🎌',videojuego:'🎮',solitario:'🎤',colaboracion:'🤝'};
 // Portada de una serie: la miniatura de uno de sus raps (la misma para los dos jugadores)
-const cover=f=>(raps.find(r=>r.franchises.length==1&&r.franchises[0]==f)||raps.find(r=>r.franchises.includes(f)))?.video_id;
+const HERO={myheroacademia:/deku|midoriya/,naruto:/naruto uzumaki|rap de naruto|naruto rap/,bluelock:/isagi/,onepiece:/luffy/,dragonball:/goku/,jujutsukaisen:/gojo/,kimetsu:/tanjiro/,shingeki:/eren/,chainsawman:/denji/,bleach:/ichigo/,sololeveling:/jin ?woo/,blackclover:/asta/,hunterxhunter:/\bgon\b/};
+const cover=f=>{const own=raps.filter(r=>r.franchises.length==1&&r.franchises[0]==f),solo=own.filter(r=>!/\bvs\b|cypher|batalla/i.test(r.title));
+  return(solo.find(r=>HERO[f]?.test(plain(r.title)))||solo[0]||own[0]||raps.find(r=>r.franchises.includes(f)))?.video_id};
 // Una categoría es "tipo:valor"
 const fits=(r,id)=>{const [t,v]=[id[0],id.slice(2)];return t=='a'?r.channel_name==v:r.tags.map(String).includes(v)};
 const label=id=>{const v=id.slice(2);if(id[0]=='a')return v;if(id[0]=='y')return 'Año '+v;if(id[0]=='f')return 'Rap de '+(NAMES[v]||v);return v};
@@ -209,10 +219,10 @@ function hint(){
   const h=$('hint');h.classList.toggle('hidden',S.over);
   const cancel=()=>{const b=el('button','','✕');b.onclick=()=>{sel=null;pick=null;document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));hint()};return b};
   document.querySelectorAll('button.c:not(.p0):not(.p1)').forEach(c=>c.classList.toggle('ready',!!pick));
-  if(!(mode=='local'||S.turn==me))h.replaceChildren('⏳ Espera tu turno');
-  else if(pick)h.replaceChildren(thumb(pick.video_id),el('span','',`${pick.title} → ahora toca una casilla`),cancel());
+  if(pick)h.replaceChildren(thumb(pick.video_id),el('span','',`${pick.title} → ahora toca una casilla`),cancel());
   else if(sel!==null)h.replaceChildren(el('span','',`${label(S.rows[Math.floor(sel/3)])} + ${label(S.cols[sel%3])} → ahora busca el rap`),cancel());
-  else h.replaceChildren('Toca una casilla o busca un rap, en el orden que quieras');
+  else h.replaceChildren();
+  h.classList.toggle('hidden',S.over||!h.hasChildNodes());
 }
 function total(){const n=chosen();$('total').innerHTML=`<b>${n.length}</b> artistas · <b>${raps.filter(r=>n.includes(r.channel_name)).length}</b> raps`}
 function confetti(){for(let i=0;i<90;i++){const c=el('i','confetti');c.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 90% 60%);animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.7}s`;document.body.append(c);setTimeout(()=>c.remove(),5000)}}
@@ -225,13 +235,15 @@ function show(){
   sel=null;pick=null;$('q').value='';$('list').replaceChildren();
   $('setup').classList.add('hidden');$('game').classList.remove('hidden');
   const mine=mode=='local'||S.turn==me;
-  $('score').textContent=`${who(0)} ${S.score[0]} : ${S.score[1]} ${who(1)} · al mejor de 3`;
+  const clockBox=el('div','c timer t'+S.turn),num=el('div','num',TURN);
+  clockBox.append(el('small','',S.over?'FIN':isBot()?(S.turn?'TURNO BOT':'TU TURNO'):online()?(mine?'TU TURNO':'TURNO RIVAL'):'TURNO J'+(S.turn+1)),num,
+    el('b','',`${who(0)} ${S.score[0]} : ${S.score[1]} ${who(1)}`),el('small','','al mejor de 3'));
   const head=id=>{const d=el('div','c h');if(id[0]=='a'){const src=avatars[id.slice(2)];
     if(src){const im=el('img');im.src=src;im.referrerPolicy='no-referrer';d.append(im)}else d.append(el('div','av',id[2]))}
     else if(id[0]=='f'&&cover(id.slice(2))){d.classList.add('art');d.append(thumb(cover(id.slice(2)),'bg'))}
     else d.append(el('div','av',ICONS[id.slice(2)]||ICONS[id[0]]||'🎵'));
     d.append(el('div','name',label(id)));return d};
-  const nodes=[el('div','c mark','❌⭕'),...S.cols.map(head)];
+  const nodes=[clockBox,...S.cols.map(head)];
   S.rows.forEach((row,y)=>{nodes.push(head(row));for(let x=0;x<3;x++){const i=y*3+x,c=S.cells[i],b=el('button','c'+(c?' p'+c.p:''));
     if(c){if(S.last==i)b.classList.add('fresh');const tag=el('span','tag',c.p?'O':'X');b.append(thumb(c.id,'shot'),tag,el('span','cap',c.title));b.title=c.title}
     b.onclick=()=>{if(c||S.over||!mine)return;
@@ -251,12 +263,19 @@ function show(){
     const lost=w!=null&&mode!='local'&&w!=me;
     $('modal').classList.toggle('lose',lost);$('modal').classList.toggle('draw',w==null);
     $('micon').textContent=w==null?'🤝':lost?'💀':champ>=0?'👑':'🏆';
-    winT=setTimeout(()=>{$('modal').classList.remove('hidden');if(w!=null&&!lost)confetti()},S.line?2200:700)}
+    $('auto').textContent='';}
+  clearTimeout(winT);clearInterval(autoT);
+  if(S.over){const champ=S.score.some(n=>n>=2),w=S.winner;
+    winT=setTimeout(()=>{$('modal').classList.remove('hidden');
+      if($('micon').textContent!='💀'&&$('micon').textContent!='🤝')confetti();
+      if(champ)return;
+      let n=3;const msg=()=>$('auto').textContent=`Siguiente ronda en ${n}…`;msg();
+      autoT=setInterval(()=>{if(--n>0)msg();else{clearInterval(autoT);if(mode!='guest')apply({type:'new'})}},1000)},S.line?1100:500)}
   if(S.wrong)fail(S.info,S.wrong);
   $('skip').disabled=S.over||!mine;$('new').classList.toggle('hidden',mode=='guest');
-  clearInterval(clock);clearTimeout(botT);clearTimeout(winT);end=Date.now()+TURN*1000;
+  clearInterval(clock);clearTimeout(botT);end=Date.now()+TURN*1000;
   const tick=()=>{const t=Math.max(0,Math.ceil((end-Date.now())/1000));
-    $('status').textContent=(S.info?S.info+' · ':'')+(S.over?'Fin de la ronda':`Turno P${S.turn+1}${online()&&mine?' (tú)':''} · ${t}s`);
+    num.textContent=S.over?'🏁':t;clockBox.style.setProperty('--p',S.over?0:t/TURN);clockBox.classList.toggle('low',!S.over&&t<=10);
     if(!S.over&&!t&&mode!='guest'){clearInterval(clock);apply({type:'skip',n:S.n},S.turn)}};
   tick();if(!S.over)clock=setInterval(tick,500);
   if(isBot()&&S.turn==1&&!S.over)botT=setTimeout(bot,1500);
@@ -287,7 +306,7 @@ function search(){
 $('q').oninput=search;
 $('skip').onclick=()=>act({type:'skip'});
 $('new').onclick=$('next').onclick=()=>apply({type:'new'});
-$('close').onclick=()=>$('modal').classList.add('hidden');
+$('close').onclick=()=>{clearInterval(autoT);$('modal').classList.add('hidden')};
 $('exit').onclick=()=>location.reload();
 $('play').onclick=()=>{mode=$('mode').value;me=0;setPool(chosen());S=null;if(newRound())show()};
 
