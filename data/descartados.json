@@ -8022,5 +8022,37 @@
     "title": "TIERLIST 2026 KAPO",
     "published_at": "2026-12-30T12:43:32Z",
     "reason": "duracion_excedida_2730s"
+  },
+  "sZ-SBVItUCw": {
+    "video_id": "sZ-SBVItUCw",
+    "channel_name": "ZerØ",
+    "group": "Rapperland",
+    "title": "TIERLIST ZERO 2026",
+    "published_at": "2026-12-31T04:29:26Z",
+    "reason": "duracion_excedida_10601s"
+  },
+  "Dh976AHaT8w": {
+    "video_id": "Dh976AHaT8w",
+    "channel_name": "ZerØ",
+    "group": "Rapperland",
+    "title": "TIERLIST ZERO 2026",
+    "published_at": "2026-12-31T03:54:47Z",
+    "reason": "directo_upcoming"
+  },
+  "zArrypfRBAI": {
+    "video_id": "zArrypfRBAI",
+    "channel_name": "Lucksterr",
+    "group": "LNS",
+    "title": "Angry Birds Rap | Macro Rap | (Pájaros & Cerdos) | Especial 200K | ft. 59 Artistas",
+    "published_at": "2026-12-31T09:08:44Z",
+    "reason": "directo_upcoming"
+  },
+  "OYYkWFSrfzM": {
+    "video_id": "OYYkWFSrfzM",
+    "channel_name": "Doble Cero",
+    "group": "Sin grupo",
+    "title": "Goku vs Bills (Dragon Ball Super) | Dios contra Dios | Doblecero",
+    "published_at": "2026-12-31T16:22:15Z",
+    "reason": "directo_upcoming"
   }
 }
