@@ -1,6 +1,6 @@
 # Catálogo de Raps para Tic-Tac-Toe
 
-> Última actualización: **2026-12-31 17:03 UTC** · Total de raps indexados: **3015**
+> Última actualización: **2027-01-01 17:13 UTC** · Total de raps indexados: **3017**
 
 ## Rapperland (7 canales · 600 raps)
 
@@ -625,7 +625,7 @@
 - [BABY - minai | (Dandadan: Momo Ayase)](https://www.youtube.com/watch?v=CCk1NRW20Os) | Minai - anime - dandadan - 3 a 5 minutos - 2026 - solitario
 - [CONVICCIÓN - minai | (Blue Lock: Itoshi Sae) ft. abinato](https://www.youtube.com/watch?v=wIKtjnwX6X4) | Minai - anime - bluelock - menos de 3 minutos - 2025 - colaboracion
 
-## BDS (8 canales · 1379 raps)
+## BDS (8 canales · 1380 raps)
 
 ### MegaR (172)
 
@@ -1590,8 +1590,9 @@
 - [Poesia // BynMC (prod. Case-g Music)](https://www.youtube.com/watch?v=XBADN1QIo3E) | Byn - sin_clasificar - menos de 3 minutos - 2017 - solitario
 - [Monotonia // BynMC](https://www.youtube.com/watch?v=yYwVVIAKkfY) | Byn - sin_clasificar - menos de 3 minutos - 2017 - solitario
 
-### DarckStar (351)
+### DarckStar (352)
 
+- [Simplemente, gracias. (2027)](https://www.youtube.com/watch?v=8FNjEF5QrUI) | DarckStar - sin_clasificar - mas de 5 minutos - 2026 - solitario
 - [EBENEZER - DarckStar (Animated Video)](https://www.youtube.com/watch?v=d5Q3dGK5-Zk) | DarckStar - sin_clasificar - menos de 3 minutos - 2026 - solitario
 - [¿UN SPIDER-MAN QUE ASESIN4? Midnight Spider-Man || DarckStar #marvel](https://www.youtube.com/watch?v=vRRYaVaJcjI) | DarckStar - comic - marvel - spiderman - menos de 3 minutos - 2026 - solitario
 - [MIDNIGHT SPIDER-MAN (Marvel Comics) || Araña de Medianoche || DarckStar](https://www.youtube.com/watch?v=AKSbg_UDjNg) | DarckStar - comic - marvel - spiderman - menos de 3 minutos - 2026 - solitario
@@ -2030,7 +2031,7 @@
 - [VVVVVV RAP - Benderu](https://www.youtube.com/watch?v=qb2e1YorN1g) | BenderCat - sin_clasificar - 3 a 5 minutos - 2016 - solitario
 - [Rufus Vs Randal Hicks. Batalla de Rap - BenderCat](https://www.youtube.com/watch?v=oWhsMzqOqmA) | BenderCat - sin_clasificar - menos de 3 minutos - 2016 - batalla - solitario
 
-## LNS (8 canales · 543 raps)
+## LNS (8 canales · 544 raps)
 
 ### Lucksterr (151)
 
@@ -2302,8 +2303,9 @@
 - [Team Fortress 2 Rap | "MEET THEM ALL" | KennRapp (Prod. Profetesa Beats)](https://www.youtube.com/watch?v=wO544bKB92Q) | Kenn - sin_clasificar - menos de 3 minutos - 2022 - solitario
 - [Duende Verde Rap | "DUALIDAD MALIGNA" | KennRapp (Prod. Leveller Beats x Nightone)](https://www.youtube.com/watch?v=-Zwesy8wwWs) | Kenn - comic - spiderman - 3 a 5 minutos - 2022 - solitario
 
-### Ashura (59)
+### Ashura (60)
 
+- [Michael Kaiser (Blue Lock) - Impactar | Ashura Music](https://www.youtube.com/watch?v=ZNG5hGQkjQo) | Ashura - anime - bluelock - 3 a 5 minutos - 2026 - solitario
 - [Reo Mikage (Blue Lock) - Te copiaré | Ashura Music](https://www.youtube.com/watch?v=llOJMNU1JsI) | Ashura - anime - bluelock - 3 a 5 minutos - 2026 - solitario
 - [Rin Itoshi (Blue Lock) - Flujo Destructor | Ashura Music](https://www.youtube.com/watch?v=qEs8uylzSUA) | Ashura - anime - bluelock - 3 a 5 minutos - 2026 - solitario
 - [Rin Itoshi Vs Sae Itoshi (Blue Lock) - Realidad Destructiva | Ashura Ft @DexuzOfficial](https://www.youtube.com/watch?v=Jo55XdcAPuE) | Ashura - anime - bluelock - 3 a 5 minutos - 2026 - batalla - colaboracion
